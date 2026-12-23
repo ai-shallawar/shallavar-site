@@ -342,6 +342,9 @@ export default function RootLayout({
           </div>
           <WhatsAppButton />
           <SpeedInsights />
+          {process.env.NEXT_PUBLIC_HQ_URL && (
+            <Script src={`${process.env.NEXT_PUBLIC_HQ_URL}/t.js`} data-site="shallavar" strategy="afterInteractive" />
+          )}
         </body>
     </html>
   );
