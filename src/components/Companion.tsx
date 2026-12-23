@@ -2,10 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { BUTTERFLY, BUTTERFLY_VIEWBOX } from "@/lib/butterfly";
-
-/** Angle of the wing hinge in the logo artwork. */
-const HINGE = (Math.atan2(2220 - 3500, 2730 - 1690) * 180) / Math.PI;
+import { BUTTERFLY, BUTTERFLY_VIEWBOX, HINGE } from "@/lib/butterfly";
 
 /** A clear spot after a heading's last line: past the longer line above it, or tucked under that line when there's no room. */
 const endOf = (el: Element, size: number) => {

@@ -21,7 +21,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 [data-nav=off] .top.top .logo svg,.top.top.open .logo svg{filter:none}[data-nav=off] .top.top .btn{background:var(--pink);color:#fff}
 .top .w{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:750;font-size:25px;font-stretch:112%;text-decoration:none;letter-spacing:-.02em}
-.logo svg{width:42px;height:42px;transform-origin:70% 60%}.logo:hover svg{animation:flap .5s 3}
+.logo svg{width:42px;height:42px;transform-origin:70% 60%}.logo .bug{transform-origin:50% 50%;overflow:visible;position:relative;z-index:1}.logo:hover svg:not(.bug){animation:flap .5s 3}
 @keyframes flap{50%{transform:scaleX(.55) rotate(6deg)}}
 .top nav{display:flex;gap:24px}.top nav a{text-decoration:none;font-weight:550;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .top .btn{min-height:44px;font-size:16px;padding-inline:18px}

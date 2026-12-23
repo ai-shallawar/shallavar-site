@@ -8,3 +8,6 @@ export const BUTTERFLY: ReadonlyArray<readonly [string, string]> = [
 ];
 
 export const BUTTERFLY_VIEWBOX = "400 400 3250 3200";
+
+/** Angle of the wing hinge in the logo artwork. */
+export const HINGE = (Math.atan2(2220 - 3500, 2730 - 1690) * 180) / Math.PI;

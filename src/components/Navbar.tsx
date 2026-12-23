@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Butterfly from "./Butterfly";
+import HeaderLogo from "./HeaderLogo";
 
 const LINKS = [
   { name: "Services", href: "/services" },
@@ -44,10 +44,7 @@ export default function Navbar() {
   return (
     <header className={open ? "top open" : "top"}>
       <div className="w">
-        <Link className="logo" href="/" onClick={() => setOpen(false)}>
-          <Butterfly />
-          Shallavar
-        </Link>
+        <HeaderLogo onClick={() => setOpen(false)} />
         <nav id="nav" className={open ? "open" : undefined} aria-label="Main">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined} onClick={() => setOpen(false)}>
