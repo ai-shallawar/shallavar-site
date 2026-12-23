@@ -54,10 +54,8 @@ export const siteSchema = {
       priceRange: "₹19,999 to ₹3,49,999+",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "#180/1, Somanahalli Gate, Kanakapura Main Road",
         addressLocality: "Bangalore",
         addressRegion: "Karnataka",
-        postalCode: "560082",
         addressCountry: "IN",
       },
       areaServed: [

@@ -74,7 +74,7 @@ export default function NativeVsCrossPlatform() {
       At Shallavar Technologies, we recommend React Native for 70% of startup projects. Why? It shares code with your React web app, delivers native-quality experience, and cuts development time by 40%.
       </p>
       <p>
-      <strong>Ready to build your mobile app?</strong> <Link href="/services/mobile-apps">Explore our mobile app services</Link> or <Link href="/contact">get a free consultation</Link>. Based on Kanakapura Main Road, Bangalore.
+      <strong>Ready to build your mobile app?</strong> <Link href="/services/mobile-apps">Explore our mobile app services</Link> or <Link href="/contact">get a free consultation</Link>. Based in Bangalore.
       </p>
     </ArticleShell>
   );

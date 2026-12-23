@@ -68,12 +68,12 @@ export default function CloudArchitecturePatterns() {
       </ul>
       <h2>Cloud Deployment Services Bangalore Trusts</h2>
       <p>
-      At Shallavar Technologies, we handle cloud deployment end-to-end. From AWS infrastructure setup to Vercel deployment for Next.js apps, from CI/CD pipeline configuration to 24/7 monitoring — we cover the entire cloud spectrum.
+      At Shallavar Technologies, we handle cloud deployment end-to-end. From AWS infrastructure setup to Vercel deployment for Next.js apps, from CI/CD pipeline configuration to automatic monitoring — we cover the entire cloud spectrum.
       </p>
       <p>
       <strong>Ready to deploy with confidence?</strong>{" "}
       <Link href="/services/cloud-deployment">Explore our cloud services</Link> or{" "}
-      <Link href="/contact">get a free consultation</Link>. Based on Kanakapura Main Road, Bangalore.
+      <Link href="/contact">get a free consultation</Link>. Based in Bangalore.
       </p>
     </ArticleShell>
   );

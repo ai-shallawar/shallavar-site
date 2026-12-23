@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ADDRESS, EMAIL, MAPS, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
+import { AREA, EMAIL, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
 import Butterfly from "./Butterfly";
 
 export default function Footer() {
@@ -39,9 +39,7 @@ export default function Footer() {
             <h3>Reach us</h3>
             <a href={TEL}>{PHONE}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={MAPS} target="_blank" rel="noopener noreferrer">
-              {ADDRESS}
-            </a>
+            <p style={{ padding: "6px 0" }}>{AREA}</p>
           </div>
           <p className="copy">© {new Date().getFullYear()} Shallavar Technologies</p>
         </div>

@@ -44,7 +44,7 @@ export default function CoreWebVitalsSEO() {
       <p>
       <strong>Ready for a website that ranks well and loads fast?</strong>{" "}
       <Link href="/services/web-development">Explore our web development services</Link> or{" "}
-      <Link href="/contact">contact us for a free audit</Link>. Based on Kanakapura Main Road, Bangalore.
+      <Link href="/contact">contact us for a free audit</Link>. Based in Bangalore.
       </p>
     </ArticleShell>
   );

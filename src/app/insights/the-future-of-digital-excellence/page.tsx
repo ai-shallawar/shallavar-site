@@ -37,7 +37,7 @@ export default function TheFutureOfDigitalExcellence() {
       At Shallavar Technologies, we don't just build websites. We build digital experiences that convert. From React-based SPAs to full-stack Next.js applications, from mobile apps to cloud deployment — we cover the entire spectrum.
       </p>
       <p>
-      <strong>Ready to build digital excellence?</strong> <Link href="/contact">Let's talk about your project</Link>. Based on Kanakapura Main Road, Bangalore, we serve clients across India and beyond.
+      <strong>Ready to build digital excellence?</strong> <Link href="/contact">Let's talk about your project</Link>. Based in Bangalore, we serve clients across India and beyond.
       </p>
     </ArticleShell>
   );

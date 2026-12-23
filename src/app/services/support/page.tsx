@@ -5,7 +5,7 @@ import { metadata as pageMetadata } from "./metadata";
 export const metadata: Metadata = pageMetadata;
 
 const features = [
-  { title: "24/7 help desk", desc: "Round-the-clock support via phone, email, and live chat for urgent issues." },
+  { title: "Help desk", desc: "Message us anytime by WhatsApp, phone or email. We reply within 1 working day." },
   { title: "Bug fixing", desc: "Rapid identification and resolution of bugs with minimal business disruption." },
   { title: "Performance tuning", desc: "Systematic optimization of code, database queries, and server configurations." },
   { title: "Security updates", desc: "Regular security patches, vulnerability scans, and dependency updates." },
@@ -29,7 +29,7 @@ const pricing = [
     name: "Premium Support",
     price: "₹25,000/mo",
     desc: "Priority support with faster response",
-    features: ["24/7 Phone Support", "Performance Tuning", "Feature Updates", "Monthly Reports", "Backup Management"],
+    features: ["Priority Phone Support", "Performance Tuning", "Feature Updates", "Monthly Reports", "Backup Management"],
     popular: true,
   },
   {
@@ -57,7 +57,7 @@ export default function SupportPage() {
       pricingSubtitle="Transparent pricing for reliable ongoing support."
       pricing={pricing}
       ctaTitle="Need support?"
-      ctaSubtitle="Get in touch — our team is available 24/7 to help."
+      ctaSubtitle="Message us anytime. We reply within 1 working day."
     />
   );
 }

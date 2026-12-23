@@ -2,7 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
-import { ADDRESS, EMAIL, MAPS, PHONE, TEL, WHATSAPP } from "@/lib/site";
+import { EMAIL, PHONE, TEL, WHATSAPP } from "@/lib/site";
 import { metadata as pageMetadata } from "./metadata";
 
 export const metadata: Metadata = pageMetadata;
@@ -15,7 +15,7 @@ export default function ContactPage() {
         <div className="w">
           <div>
             <h1>Tell us what you want to build</h1>
-            <p className="lead">Leave your number and we’ll call you back within a day. The first 30-minute call is free.</p>
+            <p className="lead">Leave your number and we’ll call you back within 1 working day. The first 30-minute call is free.</p>
             <div className="det">
               <h3>Call us</h3>
               <a className="big" href={TEL}>{PHONE}</a>
@@ -30,12 +30,10 @@ export default function ContactPage() {
       </header>
       <section className="sec">
         <div className="w story">
-          <h2>Visit us</h2>
+          <h2>We work online</h2>
           <div>
-            <p>{ADDRESS}</p>
-            <div className="links">
-              <a href={MAPS} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-            </div>
+            <p>We’re based in Bangalore and work with clients across India. Message us anytime, we reply within 1 working day.</p>
+            <p>Want to talk face to face? We can set up a video call or a meeting by appointment.</p>
           </div>
         </div>
       </section>

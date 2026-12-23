@@ -4,9 +4,7 @@ export const TEL = "tel:+919482137212";
 export const WHATSAPP =
   "https://wa.me/919482137212?text=" + encodeURIComponent("Hi Shallavar, I’d like to talk about a website or app.");
 export const EMAIL = "hello@shallavar.com";
-export const ADDRESS = "#180/1, Somanahalli Gate, Kanakapura Main Road, Bangalore 560082";
-export const MAPS =
-  "https://maps.google.com/?q=%23180/1+Somanahalli+Gate+Kanakapura+Main+Road+Bangalore";
+export const AREA = "Bangalore, working online across India";
 
 export const SOCIALS = [
   { name: "LinkedIn", href: "https://www.linkedin.com/company/shallavar/" },

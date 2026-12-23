@@ -40,7 +40,7 @@ export default function WhyModernTechStacks() {
       At Shallavar Technologies, we match your tech stack to your business goals. Whether you need a React-based SPA, a Next.js e-commerce site, or a cross-platform mobile app — we build it right.
       </p>
       <p>
-      <strong>Ready to build with the best tools?</strong> <Link href="/contact">Contact us today</Link>. Based on Kanakapura Main Road, Bangalore, serving clients across India.
+      <strong>Ready to build with the best tools?</strong> <Link href="/contact">Contact us today</Link>. Based in Bangalore, serving clients across India.
       </p>
     </ArticleShell>
   );

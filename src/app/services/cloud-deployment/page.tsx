@@ -9,7 +9,7 @@ const features = [
   { title: "CI/CD pipelines", desc: "Automated build, test, and deployment pipelines for rapid release cycles." },
   { title: "Auto-scaling", desc: "Infrastructure that automatically scales to handle traffic spikes without downtime." },
   { title: "Security hardening", desc: "Encryption at rest and in transit, IAM policies, and compliance certifications." },
-  { title: "Monitoring & alerting", desc: "24/7 observability with CloudWatch, Datadog, and custom alerting thresholds." },
+  { title: "Monitoring & alerting", desc: "Automatic monitoring with CloudWatch, Datadog, and custom alerting thresholds." },
   { title: "Disaster recovery", desc: "Automated backups, multi-region replication, and tested recovery procedures." },
 ];
 
@@ -29,7 +29,7 @@ const pricing = [
     name: "Managed Hosting",
     price: "₹15,000/mo",
     desc: "Ongoing cloud infrastructure management",
-    features: ["24/7 Monitoring", "Auto-scaling", "Daily Backups", "Security Patching", "Monthly Reports"],
+    features: ["Automatic Monitoring", "Auto-scaling", "Daily Backups", "Security Patching", "Monthly Reports"],
     popular: true,
   },
   {
