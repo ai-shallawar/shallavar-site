@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // One address for Google: www forwards to shallavar.com
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "www.shallavar.com" }], destination: "https://shallavar.com/:path*", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
