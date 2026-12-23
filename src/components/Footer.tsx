@@ -12,7 +12,7 @@ export default function Footer() {
               <Butterfly style={{ background: "#fff", borderRadius: 12, padding: 4 }} />
               Shallavar
             </Link>
-            <p>Websites and mobile apps, made in Bangalore.</p>
+            <p style={{ margin: "16px 0 10px" }}>Websites and mobile apps, made in Bangalore.</p>
             {SOCIALS.map((s) => (
               <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
                 {s.name}
