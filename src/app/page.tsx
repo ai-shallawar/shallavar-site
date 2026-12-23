@@ -1,85 +1,67 @@
-import { Metadata } from "next";
-import HeroModern from "@/components/HeroModern";
-import TrustStrip from "@/components/TrustStrip";
-import LogoCarousel from "@/components/LogoCarousel";
-import ServiceCards from "@/components/Services";
-import ProcessFlow from "@/components/ProcessFlow";
-import Testimonials from "@/components/Testimonials";
+import { faqSchema, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import EnquiryForm from "@/components/EnquiryForm";
 import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
+import FlightPath from "@/components/FlightPath";
+import Packages from "@/components/Packages";
+import PaperStory from "@/components/PaperStory";
+import ServiceFold from "@/components/ServiceFold";
+import Work from "@/components/Work";
+import { EMAIL, FAQS, PHONE, TEL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Shallavar Technologies - Web & Mobile App Development Company in Bangalore",
+export const metadata = pageMeta({
+  path: "/",
+  title: "Shallavar | Website and App Development in Bangalore",
   description:
-    "Top-rated web & mobile app development company in Bangalore. We build custom websites, iOS/Android apps, UI/UX design, dashboards & provide 24/7 tech support. Free consultation. Call +91 94821 37212.",
-  keywords: [
-    "web development company Bangalore",
-    "mobile app development Bengaluru",
-    "software development startup Bangalore",
-    "UI UX design Bangalore",
-    "website design Banashankari",
-    "app development JP Nagar",
-    "IT company Whitefield",
-    "Next.js developer India",
-    "React developer Bangalore",
-    "affordable web development Bangalore",
-    "best web developer Bangalore",
-    "startup tech company Bangalore",
-    "website development Bangalore",
-    "app development company Bangalore",
-  ],
-  robots: {
-    index: true,
-    follow: true,
-    "max-snippet": -1,
-    "max-image-preview": "large",
-    "max-video-preview": -1,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Shallavar Technologies",
-    title: "Shallavar Technologies - Web & Mobile App Development Company in Bangalore",
-    description:
-      "Top-rated web & mobile app development company in Bangalore. Custom websites, iOS/Android apps, UI/UX design, dashboards & 24/7 support. Free consultation.",
-    url: "https://shallavar.com",
-    images: [
-      {
-        url: "/logo-full.png",
-        width: 1200,
-        height: 630,
-        alt: "Shallavar Technologies - Web & Mobile App Development Company in Bangalore",
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@shallavar_tech",
-    creator: "@shallavar_tech",
-    title: "Shallavar Technologies - Web & Mobile App Development Company in Bangalore",
-    description: "Top-rated web & mobile app development company in Bangalore. Custom websites, iOS/Android apps, UI/UX design, dashboards & 24/7 support.",
-    images: ["/logo-full.png"],
-  },
-  alternates: {
-    canonical: "https://shallavar.com",
-  },
-};
+    "Shallavar designs and builds fast websites and mobile apps for businesses in Bangalore. Websites from ₹19,999, apps from ₹79,999. Call +91 94821 37212.",
+  keywords: ["website development Bangalore", "mobile app development Bangalore", "web design company Bangalore", "app developers Bangalore", "Shallavar Technologies"],
+});
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
-      <main className="pt-20">
-        {/* Hero: Modern SaaS light theme design */}
-        <HeroModern />
-        <TrustStrip />
-        <ServiceCards />
-        <LogoCarousel />
-        <ProcessFlow />
-        <Testimonials />
-        <FAQ />
-        <CTA />
-      </main>
-    </div>
+    <>
+      <JsonLd data={faqSchema(FAQS)} />
+      <PaperStory />
+      <section className="sec" id="services">
+        <div className="w">
+          <h2>What we can build for you</h2>
+          <ServiceFold />
+        </div>
+      </section>
+      <section className="sec work" id="work">
+        <div className="w">
+          <h2>Open them and look around</h2>
+          <p className="lead">Pick your kind of business and see a website made for it. Every one is live, so open it on your phone too.</p>
+          <Work />
+        </div>
+      </section>
+      <section className="sec proc" id="process">
+        <div className="w">
+          <h2>From first call to launch day</h2>
+          <FlightPath />
+        </div>
+      </section>
+      <section className="sec" id="pricing">
+        <div className="w">
+          <h2>Pick how far you want to go</h2>
+          <p className="lead">Three packages for websites and three for apps. The price is fixed before we start.</p>
+          <Packages quoteHref="#contact" />
+        </div>
+      </section>
+      <div className="t-air">
+        <FAQ items={FAQS} />
+      </div>
+      <section className="sec con" id="contact">
+        <div className="w">
+          <div>
+            <h2>Tell us what you want to build</h2>
+            <p>Leave your number and we’ll call you back. Or reach us directly:</p>
+            <a className="big" href={TEL}>{PHONE}</a>
+            <a className="big" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <EnquiryForm />
+        </div>
+      </section>
+    </>
   );
 }

@@ -176,6 +176,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Unknown addresses get the site's "not found" page
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.values(articles).map((article) => ({
     slug: article.slug,

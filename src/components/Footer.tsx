@@ -1,119 +1,62 @@
-"use client";
-
-import { Mail, MapPin, Phone, X } from "lucide-react";
-import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import { ADDRESS, EMAIL, MAPS, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
+import Butterfly from "./Butterfly";
 
 export default function Footer() {
-  const socials = [
-    { icon: X, href: "https://x.com/shallavar", label: "X" },
-    { icon: FaInstagram, href: "https://www.instagram.com/shallavar/", label: "Instagram" },
-    { icon: FaLinkedin, href: "https://www.linkedin.com/company/shallavar/", label: "LinkedIn" },
-  ];
-
-  const services = [
-    { name: "Web Development", href: "/services/web-development" },
-    { name: "Mobile Apps", href: "/services/mobile-apps" },
-    { name: "UI/UX Design", href: "/services/ui-ux-design" },
-    { name: "Cloud Deployment", href: "/services/cloud-deployment" },
-    { name: "Support", href: "/services/support" },
-  ];
-
-  const company = [
-    { name: "About", href: "/about" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Insights", href: "/insights" },
-    { name: "Contact", href: "/contact" },
-  ];
-
   return (
-    <footer className="bg-surface-container mt-auto border-t border-outline/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="md:col-span-1">
-            <div className="relative overflow-hidden mb-6 w-fit">
-              <Link href="/" className="flex items-center gap-3">
-                <Logo variant="vertical" size="lg" animated={true} />
+    <>
+      <footer>
+        <div className="w">
+          <div>
+            <Link className="logo" href="/">
+              <Butterfly style={{ background: "#fff", borderRadius: 12, padding: 4 }} />
+              Shallavar
+            </Link>
+            <p>Websites and mobile apps, made in Bangalore.</p>
+            {SOCIALS.map((s) => (
+              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            ))}
+          </div>
+          <div>
+            <h3>Services</h3>
+            {SERVICES.map((s) => (
+              <Link key={s.href} href={s.href}>
+                {s.name}
               </Link>
-            </div>
-            <p className="text-on-surface-variant mb-6 leading-relaxed">Premium digital experiences for ambitious brands. We build, deploy, and scale.</p>
-            <div className="flex gap-3">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center hover:bg-primary hover:text-white text-on-surface-variant transition-all duration-300"
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
+            ))}
           </div>
-
           <div>
-            <h4 className="font-headline font-bold text-lg mb-6 text-on-surface">Services</h4>
-            <ul className="space-y-3">
-              {services.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-on-surface-variant hover:text-primary transition-colors duration-300">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h3>Company</h3>
+            <Link href="/about">About</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/plans">Packages</Link>
+            <Link href="/insights">Insights</Link>
+            <Link href="/contact">Contact</Link>
           </div>
-
           <div>
-            <h4 className="font-headline font-bold text-lg mb-6 text-on-surface">Company</h4>
-            <ul className="space-y-3">
-              {company.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-on-surface-variant hover:text-primary transition-colors duration-300">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h3>Reach us</h3>
+            <a href={TEL}>{PHONE}</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={MAPS} target="_blank" rel="noopener noreferrer">
+              {ADDRESS}
+            </a>
           </div>
-
-            <div>
-              <h4 className="font-headline font-bold text-lg mb-6 text-on-surface">Contact</h4>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2 text-on-surface-variant">
-                  <Mail className="w-4 h-4 text-primary flex-shrink-0" />
-                  <div className="flex flex-col gap-1">
-                    <a href="mailto:hello@shallavar.com" className="hover:text-primary transition-colors duration-300">
-                      hello@shallavar.com
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-center gap-2 text-on-surface-variant">
-                  <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
-                  <a href="https://maps.google.com/?q=%23180/1+Somanahalli+Gate+Kanakapura+Main+Road+Bangalore" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors duration-300">
-                    #180/1, Somanahalli Gate, Kanakapura main road, Bangalore -560082
-                  </a>
-                </li>
-                <li className="flex items-center gap-2 text-on-surface-variant">
-                  <Phone className="w-4 h-4 text-primary flex-shrink-0" />
-                  <a href="tel:+919482137212" className="hover:text-primary transition-colors duration-300">
-                    +91 94821 37212
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <p className="copy">© {new Date().getFullYear()} Shallavar Technologies</p>
         </div>
-
-        <div className="border-t border-outline/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-on-surface-variant text-sm">&copy; {new Date().getFullYear()} Shallavar Technologies. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="text-on-surface-variant hover:text-primary text-sm transition-colors duration-300">Privacy Policy</a>
-            <a href="#" className="text-on-surface-variant hover:text-primary text-sm transition-colors duration-300">Terms of Service</a>
-          </div>
-        </div>
+      </footer>
+      <div className="dock">
+        <a className="btn alt" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          WhatsApp
+        </a>
+        <Link className="btn" href="/contact">
+          Get a free quote
+        </Link>
       </div>
-    </footer>
+    </>
   );
 }
