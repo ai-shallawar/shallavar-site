@@ -19,6 +19,8 @@ export type BotConfig = {
   topics: { words: string[]; step: string }[];
   /** Shown under the name and phone fields. */
   consent: string;
+  /** Pages people must agree to before they send their number. */
+  policies: BotLink[];
   /** The small bubble that invites visitors to chat. */
   hello: { first: string; again: string; picks: BotOption[] };
   /**
@@ -53,5 +55,5 @@ export type BotCard =
   | { kind: "estimate"; title: string; amount: string; note: string }
   | { kind: "booking"; title: string; days: BookingDay[]; needsAddress: boolean; summary: string; booking: Record<string, unknown> };
 
-export type BotLead = { name: string; phone: string; service: string; message: string; website: string };
+export type BotLead = { name: string; phone: string; service: string; message: string; website: string; agree: string };
 export type LeadResult = { ok: boolean; text: string };

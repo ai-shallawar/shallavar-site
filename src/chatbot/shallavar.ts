@@ -1,3 +1,4 @@
+import { POLICIES } from "@/lib/legal/shared";
 import { DESIGN_FIRST, FAQS, PACKS, PHONE, SAMPLES, packPrice, rupees, sampleUrl, type Pack, type PackKind } from "@/lib/site";
 import { plain } from "./match";
 import type { BotConfig, BotStep, Smart } from "./types";
@@ -60,7 +61,8 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
   start: "hello",
   fallback: "unsure",
   callback: "call",
-  consent: "We use your name and number only to reply to you.",
+  consent: "We use your name and number to reply to you.",
+  policies: POLICIES,
   smart: (question) => matchBusiness(question, offer !== null),
   hello: {
     first: "Chat with me",

@@ -184,7 +184,7 @@ export default function Chatbot({ config, icon, arrival, onLead, onBook }: Props
           </div>
 
           {lead && !thinking && (
-            <LeadForm key={messages.length} phone={config.phone} consent={config.consent} onLead={onLead} about={lead} message={`From the website chat. They chose or asked: ${asked.join(" > ")}`} typed={typedPhone} />
+            <LeadForm key={messages.length} phone={config.phone} consent={config.consent} policies={config.policies} onLead={onLead} about={lead} message={`From the website chat. They chose or asked: ${asked.join(" > ")}`} typed={typedPhone} />
           )}
 
           {options && !thinking && (

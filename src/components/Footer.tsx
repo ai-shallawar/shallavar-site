@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AREA, EMAIL, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
 import Butterfly from "./Butterfly";
 import ShallavarChat from "./ShallavarChat";
+import { CookieSettings } from "./CookieChoice";
 import MotionSwitch from "./MotionSwitch";
 
 export default function Footer() {
@@ -43,7 +44,13 @@ export default function Footer() {
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <p style={{ padding: "6px 0" }}>{AREA}</p>
           </div>
-          <p className="copy">© {new Date().getFullYear()} Shallavar Technologies</p>
+          <div className="copy">
+            <p>© {new Date().getFullYear()} Shallavar Technologies</p>
+            <Link href="/terms">Terms and Conditions</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms#refunds">Cancellation and refunds</Link>
+            <CookieSettings />
+          </div>
           <MotionSwitch className="play" />
         </div>
       </footer>

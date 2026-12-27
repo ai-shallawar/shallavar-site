@@ -170,7 +170,17 @@ footer a{display:block;padding:6px 0;text-decoration:none}footer a:hover{text-de
 @media(max-width:520px){.form{padding:24px 20px;border-radius:22px}.form .two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) #fr{display:none}html:not([data-motion=on]),html:not([data-motion=on]) *,html:not([data-motion=on]) *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}html:not([data-motion=on]) .pipe div::before{transform:none}}
 .painted{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.play{margin-top:18px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
-footer .copy{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:20px}
+footer .copy{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:20px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}footer .copy p{margin-right:auto}
+/* The box to agree to the terms and privacy policy */
+.form label.agree{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-weight:500}.form .agree input{width:24px;height:24px;margin:1px 0 0;padding:0;accent-color:var(--navy)}.agree a{text-decoration:underline;font-weight:650}
+/* Terms and Conditions, Privacy Policy */
+.legal-date{margin-top:14px}
+.legal{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px 72px;align-items:start}
+.legal nav{position:sticky;top:92px;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain}.legal nav h2,.legal summary{font-size:18px;font-weight:700;margin-bottom:8px}.legal summary{padding:10px 0;cursor:pointer}.legal details{display:none}
+.legal ol{list-style:decimal;padding-left:28px}.legal ol a{display:block;padding:6px 0;text-decoration:none}.legal ol a:hover{text-decoration:underline}
+.legal-text{max-width:44em}.legal-text section{scroll-margin-top:92px}.legal-text section+section{margin-top:44px}.legal-text h2{font-size:clamp(23px,2.4vw,30px);margin-bottom:12px}
+.legal-text p,.legal-text li{font-size:18px;line-height:1.6;color:var(--body)}.legal-text p+p,.legal-text ul+p,.legal-text p+ul{margin-top:12px}.legal-text ul{list-style:disc;padding-left:22px}.legal-text li+li{margin-top:6px}
+@media(max-width:900px){.legal{grid-template-columns:minmax(0,1fr)}.legal nav{display:none}.legal details{display:block}.legal ol a{padding:9px 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{overflow-x:clip}
 .pic img{height:auto}
@@ -201,3 +211,8 @@ main{overflow-x:clip}
 .pk-lv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.pk-rec{padding:5px 13px 1px;border-radius:99px;background:#fff;color:var(--navy);font-weight:700;font-size:15px}
 .cmp-all{margin-top:56px}.cmp-all h3{font-size:clamp(26px,2.8vw,36px);font-stretch:112%}.cmp-all .cmp{margin:0;border-block:0;border-bottom:2px solid var(--navy)}.cmp-all p{margin:4px 0 14px}
 .cmp-all table{table-layout:fixed}.cmp-all th:first-child{width:28%}
+/* Cookie question */
+.copy button{padding:6px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.copy button:hover{text-decoration:underline}
+.cookies{position:fixed;left:24px;bottom:24px;z-index:17;width:min(440px,100vw - 32px);padding:20px;border-radius:20px;background:#fff;color:var(--navy);box-shadow:0 10px 40px #16325b4d}
+.cookies p{font-size:16px;line-height:1.5}.cookies a{font-weight:650}.cookies div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.cookies .btn{min-height:48px;background:var(--navy);color:#fff}
+@media(max-width:900px){.cookies{left:16px;right:16px;width:auto;bottom:calc(82px + env(safe-area-inset-bottom))}}

@@ -3,9 +3,9 @@ import type { Enquiry } from "./enquiries";
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export function enquiryHtml(enquiry: Enquiry) {
+export function enquiryHtml(enquiry: Enquiry, agreed: string) {
   // Visitors type these values, so they are escaped before they reach the email
-  const { name, email, phone, company, service, budget, message } = Object.fromEntries(
+  const { name, email, phone, company, service, budget, message, visits } = Object.fromEntries(
     Object.entries(enquiry).map(([k, v]) => [k, escapeHtml(v)]),
   ) as Enquiry;
   return `<!DOCTYPE html>
@@ -88,6 +88,7 @@ export function enquiryHtml(enquiry: Enquiry) {
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
                   <tr><td style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;padding-bottom:10px;">Message</td></tr>
                   <tr><td style="background-color:#f0f7ff;border-left:4px solid #16325b;padding:20px;border-radius:0 8px 8px 0;"><p class="message-text" style="margin:0;font-size:14px;line-height:1.7;color:#1e293b;">${message || "No message"}</p></td></tr>
+                  ${visits ? `<tr><td style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;padding:24px 0 10px;">Their visits to the website</td></tr><tr><td style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;"><p class="message-text" style="margin:0;font-size:14px;line-height:1.7;color:#1e293b;">${visits}</p></td></tr>` : ""}
                 </table>
               </table>
             </td>
@@ -95,7 +96,7 @@ export function enquiryHtml(enquiry: Enquiry) {
           <tr><td><table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td style="height:1px;background-color:#e2e8f0;"></td></tr></table></td></tr>
           <tr>
             <td align="center" style="background-color:#f8fafc;padding:24px 40px;border-radius:0 0 12px 12px;">
-              <p style="font-size:12px;color:#94a3b8;margin:0;">This is an automated notification from the Shallavar contact form.</p>
+              <p style="font-size:12px;color:#94a3b8;margin:0;">This is an automated notification from the Shallavar contact form. Agreed to the Terms and Conditions and Privacy Policy, version ${agreed}.</p>
             </td>
           </tr>
         </table>
@@ -106,7 +107,7 @@ export function enquiryHtml(enquiry: Enquiry) {
 </html>`;
 }
 
-export const enquiryText = (e: Enquiry) => `New enquiry from shallavar.com
+export const enquiryText = (e: Enquiry, agreed: string) => `New enquiry from shallavar.com
 
 Name: ${e.name}
 Phone: ${e.phone || "Not provided"}
@@ -115,4 +116,6 @@ Business: ${e.company || "Not provided"}
 Needs: ${e.service || "Not selected"}
 Budget: ${e.budget || "Not selected"}
 
-${e.message || "No message"}`;
+${e.message || "No message"}
+${e.visits ? `\nTheir visits to the website\n${e.visits}\n` : ""}
+Agreed to the Terms and Conditions and Privacy Policy, version ${agreed}`;

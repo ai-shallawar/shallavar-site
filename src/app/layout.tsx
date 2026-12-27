@@ -10,6 +10,7 @@ import { ButterflySymbol } from "@/components/Butterfly";
 import JsonLd from "@/components/JsonLd";
 import SmoothMotion from "@/components/SmoothMotion";
 import { MOTION_SCRIPT } from "@/lib/motion";
+import CookieChoice from "@/components/CookieChoice";
 import Companion from "@/components/Companion";
 import { OfferClock } from "@/components/HolidayOffer";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
           <Footer />
         </OfferClock>
         <Companion />
+        <CookieChoice />
         <SmoothMotion />
         <SpeedInsights />
         {process.env.NEXT_PUBLIC_HQ_URL && (
