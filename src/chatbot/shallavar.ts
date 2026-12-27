@@ -1,5 +1,6 @@
 import { DESIGN_FIRST, FAQS, PACKS, PHONE, SAMPLES, packPrice, rupees, sampleUrl, type Pack, type PackKind } from "@/lib/site";
-import type { BotConfig, BotStep } from "./types";
+import { plain } from "./match";
+import type { BotConfig, BotStep, Smart } from "./types";
 
 /** Prices and answers come from lib/site.ts, so the chat always matches the pages. */
 const price = (p: Pack, offerOn: boolean) => packPrice(p, offerOn) + (offerOn && p.offer ? ` (regular price ${rupees(p.price)})` : "");
@@ -24,6 +25,31 @@ const menu: BotStep["options"] = [
   { label: "Something else", step: "more" },
 ];
 
+/** Words visitors use for a business that we have a live sample for. */
+const SAMPLE_WORDS: Record<string, RegExp> = {
+  dental: /dent(al|ist)|teeth/, skin: /skin|dermat|hair (clinic|transplant)|cosmet/, physio: /physio/, homeopathy: /homeo/, child: /p(a)?ediatric|child|kids clinic/,
+  ayurveda: /ayurved/, pet: / vet |veterinar| pet | pets |animal clinic/, gynae: /gyna?ec|women s clinic|maternity/, law: /lawyer|advocate|law firm|legal/, realestate: /real estate|realtor|propert|builder/,
+};
+/** Businesses that we can build for but have no live sample of. */
+const OTHERS = /restaurant|cafe|bakery|hotel|salon|spa|gym|yoga|school|college|tuition|coaching|photograph\w*|jewell?er\w*|boutique|travel|interior\w*|architect\w*|event\w*|wedding\w*|furniture|pharmacy|catering/;
+
+/** Finds the live sample that fits the visitor's business. */
+const matchBusiness = (question: string, offerOn: boolean): Smart | null => {
+  const text = plain(question);
+  // Questions about these have their own answers
+  if (/ (apps?|price\w*|cost\w*|much|chat ?bots?|how long|seo|hosting|domain|logo|redesign) /.test(text)) return null;
+  const options: Smart["options"] = [{ label: "I want one like this", step: "webcall" }, { label: "Website prices", step: "webprice" }, MENU];
+  const ids = Object.keys(SAMPLE_WORDS).filter((id) => SAMPLE_WORDS[id].test(text));
+  if (ids.length) return { say: ["Here is a live sample you can open. Yours gets your own name, photos, colours and services."], cards: [{ kind: "links", links: samples(ids) }], options };
+  const other = text.match(OTHERS)?.[0];
+  const pick = PACKS.web.find((p) => p.recommended);
+  if (!other || !pick) return null;
+  return {
+    say: [`Yes, we can build that. We don’t have a live ${other} sample yet, but you can open our other samples to see how we work.`, `We recommend ${pick.name} for most businesses. It is ${price(pick, offerOn)}.`],
+    options: [{ label: "See sample sites", step: "work" }, { label: "Talk about my website", step: "webcall" }, { label: "Website prices", step: "webprice" }, MENU],
+  };
+};
+
 /** `offer` is the Holiday offer in words, or null when none is on. */
 export const shallavarBot = (offer: string | null): BotConfig => ({
   name: "Shallavar",
@@ -35,6 +61,12 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
   fallback: "unsure",
   callback: "call",
   consent: "We use your name and number only to reply to you.",
+  smart: (question) => matchBusiness(question, offer !== null),
+  hello: {
+    first: "Chat with me",
+    again: "Need help? Chat with me",
+    picks: [{ label: "I need a website", step: "website" }, { label: "Prices", step: "price" }, { label: "See samples", step: "work" }],
+  },
   steps: {
     hello: { say: ["Hi! I can show you our work, prices and how we build. What are you looking for?"], options: menu },
     menu: { say: ["What would you like to see?"], options: menu },
@@ -149,7 +181,7 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
   },
   topics: [
     { step: "chatbot", words: ["chatbot*", "chat bot*", "bot", "bots", "like this chat"] },
-    { step: "price", words: ["price*", "pricing", "cost*", "rate", "rates", "charge*", "package*", "budget", "how much", "fees", "kitna", "eshtu"] },
+    { step: "price", words: ["price*", "pricing", "cost*", "rate", "rates", "charge*", "package*", "budget", "how much", "fees", "kitna", "eshtu", "bele", "daam", "keemat", "ಬೆಲೆ", "ಎಷ್ಟು", "कीमत", "कितना", "விலை", "ధర"] },
     { step: "webprice", words: ["offer*", "discount*"] },
     { step: "webprice", words: ["website price*", "website cost*", "cost of a website", "price of a website", "website package*", "much does a website", "much is a website", "much for a website"] },
     { step: "app", words: ["app", "apps", "android", "iphone", "ios", "mobile app*", "app price*", "app cost*", "much for an app", "much does an app", "cost of an app"] },
