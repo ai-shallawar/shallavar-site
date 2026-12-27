@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { saveEnquiry, type Enquiry } from "@/lib/enquiries";
 import { enquiryHtml, enquiryText } from "@/lib/enquiry-email";
+import { sendToHq } from "@/lib/hq";
 import { LEGAL_VERSION } from "@/lib/legal/shared";
 import { EMAIL, PHONE } from "@/lib/site";
 
@@ -71,12 +72,23 @@ export async function POST(request: Request) {
   const city = enquiry.visits && request.headers.get("x-vercel-ip-city");
   if (city) enquiry.visits += `\nCity: ${decodeCity(city)}`;
 
+  // Also a lead in the HQ dashboard. The visitor waits for it only if saving and email both fail
+  const inHq = sendToHq(request, {
+    name: enquiry.name,
+    phone: enquiry.phone,
+    email: enquiry.email,
+    wants: enquiry.service,
+    facts: [["Business", enquiry.company], ["Budget", enquiry.budget]],
+    message: enquiry.message,
+  });
+  after(() => inHq);
+
   // Save and email side by side, so one failing never loses the enquiry
   const [saved, emailed] = await Promise.allSettled([saveEnquiry(enquiry, LEGAL_VERSION), sendEmail(enquiry)]);
   if (saved.status === "rejected") console.error("Enquiry not saved:", saved.reason);
   if (emailed.status === "rejected") console.error("Enquiry not emailed:", emailed.reason);
 
   const reached = [saved, emailed].some((r) => r.status === "fulfilled" && r.value);
-  if (!reached) return fail(`We couldn’t send that just now. Please call ${PHONE} or email ${EMAIL}.`, 502);
+  if (!reached && !(await inHq)) return fail(`We couldn’t send that just now. Please call ${PHONE} or email ${EMAIL}.`, 502);
   return thanks;
 }
