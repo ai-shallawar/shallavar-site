@@ -1,3 +1,4 @@
+import { CRM_NEED } from "@/lib/crm";
 import { POLICIES } from "@/lib/legal/shared";
 import { DESIGN_FIRST, FAQS, PACKS, PHONE, SAMPLES, packPrice, rupees, sampleUrl, type Pack, type PackKind } from "@/lib/site";
 import { plain } from "./match";
@@ -17,12 +18,21 @@ const samples = (ids: string[]) =>
 const CALL = { label: "Call me back", step: "call" };
 const MENU = { label: "Main menu", step: "menu" };
 
+const CRM_SAY = [
+  "Shallavar CRM keeps every enquiry in one list. The WhatsApp message is ready to send, and the name comes back when it is time to follow up.",
+  "You can share leads with your team and see who did what. It works on phone and computer.",
+  "The price depends on how many people will use it. We show it to you in a free demo.",
+];
+const CRM_LINKS = [{ label: "See the CRM", href: "/crm" }];
+const CRM_OPTIONS = [{ label: "Book a free demo", step: "crmcall" }, MENU];
+
 const menu: BotStep["options"] = [
   { label: "I need a website", step: "website" },
   { label: "I need an app", step: "app" },
   { label: "See sample sites", step: "work" },
   { label: "Prices", step: "price" },
   { label: "Get a chatbot like this", step: "chatbot" },
+  { label: "A CRM for my team", step: "crm" },
   { label: "Something else", step: "more" },
 ];
 
@@ -37,8 +47,10 @@ const OTHERS = /restaurant|cafe|bakery|hotel|salon|spa|gym|yoga|school|college|t
 /** Finds the live sample that fits the visitor's business. */
 const matchBusiness = (question: string, offerOn: boolean): Smart | null => {
   const text = plain(question);
+  // "CRM for my clinic" is about the CRM, not a clinic website
+  if (text.includes(" crm ")) return { say: CRM_SAY, cards: [{ kind: "links", links: CRM_LINKS }], options: CRM_OPTIONS };
   // Questions about these have their own answers
-  if (/ (apps?|price\w*|cost\w*|much|chat ?bots?|how long|seo|hosting|domain|logo|redesign) /.test(text)) return null;
+  if (/ (leads?|follow ups?|apps?|price\w*|cost\w*|much|chat ?bots?|how long|seo|hosting|domain|logo|redesign) /.test(text)) return null;
   const options: Smart["options"] = [{ label: "I want one like this", step: "webcall" }, { label: "Website prices", step: "webprice" }, MENU];
   const ids = Object.keys(SAMPLE_WORDS).filter((id) => SAMPLE_WORDS[id].test(text));
   if (ids.length) return { say: ["Here is a live sample you can open. Yours gets your own name, photos, colours and services."], cards: [{ kind: "links", links: samples(ids) }], options };
@@ -67,10 +79,10 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
   hello: {
     first: "Chat with me",
     again: "Need help? Chat with me",
-    picks: [{ label: "I need a website", step: "website" }, { label: "Prices", step: "price" }, { label: "See samples", step: "work" }],
+    picks: [{ label: "I need a website", step: "website" }, { label: "Prices", step: "price" }, { label: "See samples", step: "work" }, { label: "CRM", step: "crm" }],
   },
   steps: {
-    hello: { say: ["Hi! I can show you our work, prices and how we build. What are you looking for?"], options: menu },
+    hello: { say: ["Hi! I can show you samples, prices and how we build. What are you looking for?"], options: menu },
     menu: { say: ["What would you like to see?"], options: menu },
     website: {
       say: ["We build fast websites that look right on every screen and are easy to find on Google. What is it for?"],
@@ -129,6 +141,7 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
       ],
       options: [{ label: "I want a chatbot", step: "botcall" }, { label: "Website prices", step: "webprice" }, MENU],
     },
+    crm: { say: CRM_SAY, links: CRM_LINKS, options: CRM_OPTIONS },
     design: {
       say: [answer("Will I see the design"), `${DESIGN_FIRST.name} includes: ${DESIGN_FIRST.features.slice(0, 3).join(". ")}.`],
       links: [{ label: "See design plans", href: "/services/ui-ux-design" }],
@@ -179,10 +192,12 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
     appcall: { say: ["Leave your name and number, and we’ll call you to talk through your app for free."], lead: "A mobile app", options: [MENU] },
     redocall: { say: ["Leave your name and number, and we’ll call you to talk about your current site."], lead: "Website redesign", options: [MENU] },
     designcall: { say: ["Leave your name and number, and we’ll call you to talk about your design."], lead: "UI/UX design", options: [MENU] },
+    crmcall: { say: ["Leave your name and number, and we’ll call you to fix a time for the demo."], lead: CRM_NEED, options: [MENU] },
     botcall: { say: ["Leave your name and number, and we’ll call you to plan your chatbot."], lead: "A website chatbot", options: [MENU] },
   },
   topics: [
     { step: "chatbot", words: ["chatbot*", "chat bot*", "bot", "bots", "like this chat"] },
+    { step: "crm", words: ["crm", "crm demo", "crm price*", "crm cost*", "lead", "leads", "lead management", "follow up*", "manage enquiries", "manage customers", "sales team"] },
     { step: "price", words: ["price*", "pricing", "cost*", "rate", "rates", "charge*", "package*", "budget", "how much", "fees", "kitna", "eshtu", "bele", "daam", "keemat", "ಬೆಲೆ", "ಎಷ್ಟು", "कीमत", "कितना", "விலை", "ధర"] },
     { step: "webprice", words: ["offer*", "discount*"] },
     { step: "webprice", words: ["website price*", "website cost*", "cost of a website", "price of a website", "website package*", "much does a website", "much is a website", "much for a website"] },

@@ -20,6 +20,7 @@ export const SERVICES = [
   { name: "UI/UX design", href: "/services/ui-ux-design" },
   { name: "Cloud and deployment", href: "/services/cloud-deployment" },
   { name: "Support", href: "/services/support" },
+  { name: "Shallavar CRM", href: "/crm" },
 ];
 
 /** Monthly and one-off service plans (design, cloud, support). */
@@ -58,13 +59,13 @@ export type Pack = {
 export const PACKS: Record<PackKind, Pack[]> = {
   web: [
     { name: "First Fold", level: "Basic pack", price: 19999, best: "For a shop, clinic or new business that needs to be found online.", points: ["Up to 30 components", "UI and UX design shown before we build", "Works on phone, iPad and desktop", "Domain and hosting setup", "Google Business setup and basic SEO", "WhatsApp, call and enquiry buttons", "15 days of free maintenance", "Ready in 2 to 3 weeks"] },
-    { name: "Full Fold", level: "Mid pack", price: 44999, offer: true, recommended: true, best: "For a growing business that wants more enquiries every month.", points: ["Everything in First Fold", "Up to 75 components, with custom design", "Content writing, images and a new logo", "Business email, up to 3 addresses", "Chatbot that answers questions", "Change text and photos yourself", "Full SEO setup and visitor reports", "1 month of free maintenance", "Ready in 3 to 5 weeks"] },
-    { name: "Flight", level: "Pro pack", price: 74999, offer: true, from: true, best: "For selling online, taking bookings or running your work on the web.", points: ["Everything in Full Fold", "Online store or custom web app", "Customer login, admin panel and payments", "Chatbot that answers and collects enquiries", "Short video and dedicated hosting setup", "Complete design files and code handed over", "3 months of free maintenance", "Ready in 6 to 10 weeks"] },
+    { name: "Full Fold", level: "Mid pack", price: 44999, offer: true, recommended: true, best: "For a growing business that wants more enquiries every month.", points: ["Everything in First Fold", "Up to 75 components, with custom design", "Content writing, images and a new logo", "Business email, up to 3 addresses", "Chatbot that answers questions", "Change text and photos yourself", "Full SEO setup and visitor reports", "1 month of free maintenance", "2 weeks of Shallavar CRM free", "Ready in 3 to 5 weeks"] },
+    { name: "Flight", level: "Pro pack", price: 74999, offer: true, from: true, best: "For selling online, taking bookings or running your work on the web.", points: ["Everything in Full Fold", "Online store or custom web app", "Customer login, admin panel and payments", "Chatbot that answers and collects enquiries", "Short video and dedicated hosting setup", "Complete design files and code handed over", "3 months of free maintenance", "2 months of Shallavar CRM free", "Ready in 6 to 10 weeks"] },
   ],
   app: [
     { name: "First Fold", level: "Basic pack", price: 79999, best: "For testing an idea with real customers on Android.", points: ["Android app, up to 6 screens", "UI and UX design shown before we build", "Customer login", "Hosting setup", "Published on Google Play", "15 days of free maintenance", "Ready in 4 to 6 weeks"] },
-    { name: "Full Fold", level: "Mid pack", price: 199999, offer: true, recommended: true, best: "For a business ready to serve every customer’s phone.", points: ["Everything in First Fold", "Android and iPhone, up to 15 screens", "Content writing, images and a new logo", "Business email, up to 3 addresses", "Payments and notifications", "Admin panel to run it all", "1 month of free maintenance", "Ready in 8 to 12 weeks"] },
-    { name: "Flight", level: "Pro pack", price: 388888, offer: true, from: true, best: "For apps with live tracking, several user types or heavy use.", points: ["Everything in Full Fold", "As many screens as you need, on iPad too", "Live tracking, chat and maps", "Connects to your other software", "Complete design files and code handed over", "3 months of free maintenance", "Timeline agreed in your plan"] },
+    { name: "Full Fold", level: "Mid pack", price: 199999, offer: true, recommended: true, best: "For a business ready to serve every customer’s phone.", points: ["Everything in First Fold", "Android and iPhone, up to 15 screens", "Content writing, images and a new logo", "Business email, up to 3 addresses", "Payments and notifications", "Admin panel to run it all", "1 month of free maintenance", "2 weeks of Shallavar CRM free", "Ready in 8 to 12 weeks"] },
+    { name: "Flight", level: "Pro pack", price: 388888, offer: true, from: true, best: "For apps with live tracking, several user types or heavy use.", points: ["Everything in Full Fold", "As many screens as you need, on iPad too", "Live tracking, chat and maps", "Connects to your other software", "Complete design files and code handed over", "3 months of free maintenance", "2 months of Shallavar CRM free", "Timeline agreed in your plan"] },
   ],
 };
 
@@ -127,6 +128,7 @@ export const PACK_SCOPE: Record<PackKind, ScopeGroup[]> = {
       rows: [
         ["Built with", "Next.js and React", "Next.js, React and a database", "Next.js, React, Node.js and a database"],
         ["Free maintenance after launch", "15 days", "1 month", "3 months"],
+        ["Shallavar CRM for up to 3 people", "Can be added", "2 weeks free", "2 months free"],
         ["Handover", "Code on request", "Code on request", "Complete design files and code"],
       ],
     },
@@ -177,6 +179,7 @@ export const PACK_SCOPE: Record<PackKind, ScopeGroup[]> = {
       rows: [
         ["Built with", "React Native or Flutter", "React Native or Flutter, and Node.js", "Chosen for your app, with Node.js"],
         ["Free maintenance after launch", "15 days", "1 month", "3 months"],
+        ["Shallavar CRM for up to 3 people", "Can be added", "2 weeks free", "2 months free"],
         ["Handover", "Code on request", "Code on request", "Complete design files and code"],
       ],
     },

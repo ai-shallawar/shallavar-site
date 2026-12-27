@@ -1,5 +1,7 @@
 import { faqSchema, pageMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
+import CrmTour from "@/components/CrmTour";
 import EnquiryForm from "@/components/EnquiryForm";
 import FAQ from "@/components/FAQ";
 import FlightPath from "@/components/FlightPath";
@@ -31,8 +33,19 @@ export default function Home() {
       <section className="sec work" id="work">
         <div className="w">
           <h2>Open them and look around</h2>
-          <p className="lead">Pick your kind of business and see a website made for it. Every one is live, so open it on your phone too.</p>
+          <p className="lead">Pick your kind of business and open a sample website we made for it, on your phone too. Eco Plants Group is a real business, and its website is live.</p>
           <Work />
+        </div>
+      </section>
+      <section className="sec" id="crm">
+        <div className="w">
+          <h2>Then look after the people who enquire</h2>
+          <p className="lead">Shallavar CRM is our own app for small teams. It keeps every enquiry in one list, with the WhatsApp message ready to send.</p>
+          <CrmTour />
+          <div className="row ct-go">
+            <Link className="btn" href="/crm#demo">Book a free demo</Link>
+            <Link className="btn air" href="/crm">See the CRM</Link>
+          </div>
         </div>
       </section>
       <section className="sec proc" id="process">

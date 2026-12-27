@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type SceneName = "web" | "mobile" | "design" | "cloud" | "support";
+export type SceneName = "web" | "mobile" | "design" | "cloud" | "support" | "crm";
 
 function DesignScene() {
   const [x, setX] = useState(50);
@@ -53,6 +53,17 @@ export default function Scene({ name }: { name: SceneName }) {
           <div><span>Your change is saved</span></div>
           <div><span>Checks run by themselves</span></div>
           <div><span>The new version is live</span></div>
+        </div>
+      );
+    case "crm":
+      return (
+        <div className="leads" aria-hidden="true">
+          <b>Today</b>
+          {[["Kavya", "New enquiry"], ["Imran", "Follow up today"], ["Neha", "Site visit booked"]].map(([who, what]) => (
+            <div key={who}><strong>{who}</strong><span>{what}</span></div>
+          ))}
+          <u>Send on WhatsApp</u>
+          <em>Message ready</em>
         </div>
       );
     case "support":

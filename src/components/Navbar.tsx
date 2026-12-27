@@ -7,7 +7,8 @@ import HeaderLogo from "./HeaderLogo";
 
 const LINKS = [
   { name: "Services", href: "/services" },
-  { name: "Work", href: "/#work" },
+  { name: "Samples", href: "/#work" },
+  { name: "CRM", href: "/crm" },
   { name: "Pricing", href: "/pricing" },
   { name: "About", href: "/about" },
   { name: "Insights", href: "/insights" },
