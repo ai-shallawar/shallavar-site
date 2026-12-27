@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // One address for Google: www forwards to shallavar.com
   async redirects() {
     return [
+      // An old page that Google still remembers
+      { source: "/services/dashboards", destination: "/services/web-development", permanent: true },
       { source: "/:path*", has: [{ type: "host", value: "www.shallavar.com" }], destination: "https://shallavar.com/:path*", permanent: true },
     ];
   },

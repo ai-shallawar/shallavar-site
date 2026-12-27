@@ -3,6 +3,14 @@ export const CRM_URL = "https://crm.shallavar.com";
 /** What a demo request is called in the enquiry. */
 export const CRM_NEED = "A CRM demo";
 
+/** Monthly plans, before GST. The lead limits are set for each customer in the CRM under Customers. */
+export const CRM_PLANS = [
+  { name: "Small team", price: 999, people: 3, best: "For an owner and one or two helpers.", points: ["Up to 3 people", "Up to 2,000 leads", "Your own enquiry form and QR code", "Ready WhatsApp messages and follow-ups", "Help to bring in your old list"] },
+  { name: "Growing team", price: 1999, people: 10, best: "For a sales or office team.", points: ["Up to 10 people", "Up to 5,000 leads", "Your own enquiry form and QR code", "Ready WhatsApp messages and follow-ups", "Help to bring in your old list"] },
+];
+/** The same prices as a sentence, for answers and the chat. */
+export const CRM_PRICE = `It is a monthly plan: ${CRM_PLANS.map((p) => `₹${p.price.toLocaleString("en-IN")} a month for up to ${p.people} people`).join(" and ")}. GST is extra where it applies.`;
+
 export const CRM_STEPS = [
   { id: "leads", title: "Enquiries land in one list", text: "From your own enquiry form, or a list you bring in from Excel or Google Sheets.", alt: "The Leads screen, with new enquiries at the top" },
   { id: "message", title: "The message is ready", text: "Check it, tap once, and it opens in WhatsApp for you to send.", alt: "One lead with a ready message and a Send on WhatsApp button" },
@@ -32,7 +40,7 @@ export const CRM_FEATURES = [
 export const CRM_FAQS = [
   { q: "What is a CRM?", a: "It is one place for everyone who asks about your business. You see who they are, what they want, who spoke to them last and when to contact them again." },
   { q: "Does it send WhatsApp messages by itself?", a: "No. It writes the message and opens it in your own WhatsApp, and you press send. Customers get it from your number." },
-  { q: "How much does it cost?", a: "It is a monthly plan, and the price depends on how many people will use it. We tell you the exact price on the demo call, before you decide." },
+  { q: "How much does it cost?", a: `${CRM_PRICE} You pay month by month, and nothing is charged automatically.` },
   { q: "Is it free with a website or app?", a: "For a time, yes. Our Flight package includes 2 months free and Full Fold includes 2 weeks free, for up to 3 people. After that you choose whether to take the monthly plan." },
   { q: "What happens in the demo?", a: "We open the CRM on a call, set up for your kind of business with made-up customers. You see how a normal day works and ask anything." },
   { q: "How do we start?", a: "We add your business and your Google account. You sign in, check your messages, bring in your list and add your team." },
