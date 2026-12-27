@@ -51,7 +51,7 @@ export const siteSchema = {
       telephone: "+919482137212",
       email: EMAIL,
       foundingDate: "2024",
-      priceRange: "₹19,999 to ₹3,49,999+",
+      priceRange: "₹19,999 to ₹3,88,888+",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bangalore",

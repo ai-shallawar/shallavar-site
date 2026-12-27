@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import ServicePage from "@/components/ServicePage";
+import { DESIGN_FIRST } from "@/lib/site";
 import { metadata as pageMetadata } from "./metadata";
 
 export const metadata: Metadata = pageMetadata;
@@ -19,6 +20,7 @@ const techStack = [
 ];
 
 const pricing = [
+  DESIGN_FIRST,
   {
     name: "Design Audit",
     price: "₹35,000",

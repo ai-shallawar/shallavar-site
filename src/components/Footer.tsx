@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AREA, EMAIL, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
 import Butterfly from "./Butterfly";
+import ShallavarChat from "./ShallavarChat";
 
 export default function Footer() {
   return (
@@ -51,6 +52,7 @@ export default function Footer() {
           </svg>
           WhatsApp
         </a>
+        <ShallavarChat />
         <Link className="btn" href="/contact">
           Get a free quote
         </Link>

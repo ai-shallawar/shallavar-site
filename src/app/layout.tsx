@@ -9,6 +9,10 @@ import Footer from "@/components/Footer";
 import { ButterflySymbol } from "@/components/Butterfly";
 import JsonLd from "@/components/JsonLd";
 import Companion from "@/components/Companion";
+import { OfferClock } from "@/components/HolidayOffer";
+
+/** Refresh pages every hour, so the Holiday offer starts and ends on time. */
+export const revalidate = 3600;
 
 const anek = Anek_Latin({
   variable: "--font-anek",
@@ -49,8 +53,12 @@ export default function RootLayout({
         <JsonLd data={siteSchema} />
         <ButterflySymbol />
         <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {/* Runs on the server once per refresh, so reading the clock here is safe */}
+        {/* eslint-disable-next-line react-hooks/purity */}
+        <OfferClock start={Date.now()}>
+          <main>{children}</main>
+          <Footer />
+        </OfferClock>
         <Companion />
         <SpeedInsights />
         {process.env.NEXT_PUBLIC_HQ_URL && (

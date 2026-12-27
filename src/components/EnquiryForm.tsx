@@ -3,9 +3,13 @@
 import { useRef, useState } from "react";
 import { setChosenPack, useBusinessName, useChosenPack } from "@/lib/enquiry-store";
 import { PHONE } from "@/lib/site";
+import { useCurrency } from "./Money";
 
-const NEEDS = ["A website", "A mobile app", "UI/UX design", "Cloud and deployment", "SEO", "Support for an existing site", "Something else"];
-const BUDGETS = ["Under ₹20,000", "₹20,000 to ₹40,000", "₹40,000 to ₹80,000", "₹80,000 to ₹2,00,000", "Over ₹2,00,000"];
+const NEEDS = ["A website", "A mobile app", "UI/UX design", "A website chatbot", "Cloud and deployment", "SEO", "Support for an existing site", "Something else"];
+const BUDGETS = {
+  INR: ["Under ₹20,000", "₹20,000 to ₹40,000", "₹40,000 to ₹80,000", "₹80,000 to ₹2,00,000", "Over ₹2,00,000"],
+  USD: ["Under $500", "$500 to $1,000", "$1,000 to $2,000", "$2,000 to $5,000", "Over $5,000"],
+};
 
 /** A small swarm of butterflies when an enquiry is sent. */
 const celebrate = (el: HTMLElement) => {
@@ -35,6 +39,7 @@ const celebrate = (el: HTMLElement) => {
 export default function EnquiryForm({ full = false }: { full?: boolean }) {
   const business = useBusinessName();
   const pack = useChosenPack();
+  const currency = useCurrency();
   const button = useRef<HTMLButtonElement>(null);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
@@ -73,7 +78,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
       </label>
       <label>
         Phone number
-        <input name="phone" type="tel" autoComplete="tel" maxLength={30} pattern="[0-9+() .\-]{7,30}" title="Use digits only, for example 94821 37212" required />
+        <input name="phone" type="tel" autoComplete="tel" maxLength={30} pattern="[0-9+\(\) .\-]{7,30}" title="Use digits only, for example 94821 37212" required />
       </label>
       {full && (
         <>
@@ -104,7 +109,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
             Budget
             <select name="budget" defaultValue="">
               <option value="">Not sure yet</option>
-              {BUDGETS.map((b) => <option key={b}>{b}</option>)}
+              {BUDGETS[currency].map((b) => <option key={b}>{b}</option>)}
             </select>
           </label>
         )}

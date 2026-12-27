@@ -16,7 +16,7 @@ const STEPS = [
   { title: "Free call, 30 minutes", desc: "We learn about your business, your goals and your timeline." },
   { title: "Your proposal", desc: "You get a clear scope, a timeline and a fixed price. No surprises." },
   { title: "We build, you review", desc: "Regular updates with changes included, so you stay in control." },
-  { title: "Launch and support", desc: "We don’t disappear after delivery. Every package includes 1 to 6 months of support." },
+  { title: "Launch and support", desc: "We don’t disappear after delivery. Every package includes free maintenance, up to 3 months." },
 ];
 
 const PLAN_FAQS = [
