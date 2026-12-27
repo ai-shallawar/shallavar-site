@@ -4,6 +4,7 @@ import Chatbot from "@/chatbot/Chatbot";
 import { shallavarBot } from "@/chatbot/shallavar";
 import type { BotLead, LeadResult } from "@/chatbot/types";
 import { OFFER_PERCENT } from "@/lib/holiday-offer";
+import { visitSummary } from "@/lib/consent";
 import { useBusinessName } from "@/lib/enquiry-store";
 import { PHONE } from "@/lib/site";
 import Butterfly from "./Butterfly";
@@ -29,7 +30,7 @@ export default function ShallavarChat() {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ company, ...lead }),
+      body: JSON.stringify({ company, ...lead, visits: visitSummary() }),
     });
     const body = await res.json().catch(() => ({}));
     return res.ok

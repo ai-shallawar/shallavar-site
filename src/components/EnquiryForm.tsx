@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import { setChosenPack, useBusinessName, useChosenPack } from "@/lib/enquiry-store";
+import { visitSummary } from "@/lib/consent";
+import { POLICIES } from "@/lib/legal/shared";
 import { PHONE } from "@/lib/site";
+import Agree from "./Agree";
 import { useCurrency } from "./Money";
 import { calm } from "@/lib/motion";
 
@@ -55,7 +58,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }) }),
+        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }), visits: visitSummary() }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -125,6 +128,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
         Leave this empty
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
+      <Agree links={POLICIES} className="agree" />
       <button className="btn" ref={button} disabled={sending}>
         {sending ? "Sending" : "Request a call"}
       </button>

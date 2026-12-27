@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Agree from "@/components/Agree";
 import type { BotCard, BotLead, BotLink, LeadResult } from "./types";
 
 const outside = (href: string) => /^https?:/.test(href);
@@ -54,15 +55,16 @@ function NameAndPhone({ phone }: { phone?: string }) {
   );
 }
 
-export function LeadForm({ about, message, phone, typed, consent, onLead }: { about: string; message: string; phone: string; typed?: string; consent: string; onLead: (lead: BotLead) => Promise<LeadResult> }) {
+export function LeadForm({ about, message, phone, typed, consent, policies, onLead }: { about: string; message: string; phone: string; typed?: string; consent: string; policies: BotLink[]; onLead: (lead: BotLead) => Promise<LeadResult> }) {
   const { sending, error, done, submit } = useSend(
-    (f) => onLead({ name: text(f, "name"), phone: text(f, "phone"), website: text(f, "website"), service: about, message: message.slice(0, 2000) }),
+    (f) => onLead({ name: text(f, "name"), phone: text(f, "phone"), website: text(f, "website"), agree: text(f, "agree"), service: about, message: message.slice(0, 2000) }),
     `That didn’t send. Please call us on ${phone}.`,
   );
   if (done) return <p className="cb-done" role="status">{done}</p>;
   return (
     <form className="cb-lead" onSubmit={submit}>
       <NameAndPhone phone={typed} />
+      <Agree links={policies} className="cb-agree" />
       <button disabled={sending}>{sending ? "Sending" : "Call me back"}</button>
       <p className="cb-error" role="alert">{error}</p>
       <p>{consent}</p>
