@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { setChosenPack, useBusinessName, useChosenPack } from "@/lib/enquiry-store";
 import { PHONE } from "@/lib/site";
 import { useCurrency } from "./Money";
+import { calm } from "@/lib/motion";
 
 const NEEDS = ["A website", "A mobile app", "UI/UX design", "A website chatbot", "Cloud and deployment", "SEO", "Support for an existing site", "Something else"];
 const BUDGETS = {
@@ -13,7 +14,7 @@ const BUDGETS = {
 
 /** A small swarm of butterflies when an enquiry is sent. */
 const celebrate = (el: HTMLElement) => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm()) return;
   const b = el.getBoundingClientRect();
   for (let i = 0; i < 16; i++) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

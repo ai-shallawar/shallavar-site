@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AREA, EMAIL, PHONE, SERVICES, SOCIALS, TEL, WHATSAPP } from "@/lib/site";
 import Butterfly from "./Butterfly";
 import ShallavarChat from "./ShallavarChat";
+import MotionSwitch from "./MotionSwitch";
 
 export default function Footer() {
   return (
@@ -43,6 +44,7 @@ export default function Footer() {
             <p style={{ padding: "6px 0" }}>{AREA}</p>
           </div>
           <p className="copy">© {new Date().getFullYear()} Shallavar Technologies</p>
+          <MotionSwitch className="play" />
         </div>
       </footer>
       <div className="dock">

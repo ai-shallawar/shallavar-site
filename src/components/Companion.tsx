@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { BUTTERFLY, BUTTERFLY_VIEWBOX, HINGE } from "@/lib/butterfly";
+import { calm } from "@/lib/motion";
 
 /** A clear spot after a heading's last line: past the longer line above it, or tucked under that line when there's no room. */
 const endOf = (el: Element, size: number) => {
@@ -21,7 +22,7 @@ export default function Companion() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (calm()) return;
     const svg = ref.current!;
     const wings = svg.querySelector<SVGGElement>(".wings")!;
     const paths = [...svg.querySelectorAll("path")];
@@ -77,8 +78,8 @@ export default function Companion() {
           const score = inView ? Math.abs(top - h * 0.3) : 1e4 + Math.abs(b.top);
           if (score >= best) continue;
           best = score;
-          // Once the heading has scrolled away, wait at the edge instead of over the text
-          toX = inView ? Math.min(innerWidth - z * 0.5, right + z * 0.55) : innerWidth - z * 0.2;
+          // Once the heading has scrolled away, fly right off the screen so nobody reads around it
+          toX = inView ? Math.min(innerWidth - z * 0.55, right + z * 0.55) : innerWidth + z;
           toY = top + 2;
           dark = d;
         }

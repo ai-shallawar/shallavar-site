@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { setBusinessName } from "@/lib/enquiry-store";
 import { startPaperStory, type PaperStory as Story } from "@/lib/paper-story";
 import { WHATSAPP } from "@/lib/site";
+import MotionSwitch from "./MotionSwitch";
 
 const STEPS = [
   { name: "Idea", at: 0 },
@@ -56,6 +57,7 @@ export default function PaperStory() {
             <a className="btn" href="#contact">Get a free quote</a>
             <a className="btn alt" href={WHATSAPP} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </div>
+          <MotionSwitch className="play" onlyWhenOff />
         </div>
         <p className="say">Your sketch becomes a fast website that customers can find on Google.</p>
         <p className="say">The same idea folds down to fit your customer’s hand.</p>

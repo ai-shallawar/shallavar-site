@@ -8,6 +8,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ButterflySymbol } from "@/components/Butterfly";
 import JsonLd from "@/components/JsonLd";
+import SmoothMotion from "@/components/SmoothMotion";
+import { MOTION_SCRIPT } from "@/lib/motion";
 import Companion from "@/components/Companion";
 import { OfferClock } from "@/components/HolidayOffer";
 
@@ -50,6 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${anek.variable} ${kalam.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
         <JsonLd data={siteSchema} />
         <ButterflySymbol />
         <Navbar />
@@ -60,6 +63,7 @@ export default function RootLayout({
           <Footer />
         </OfferClock>
         <Companion />
+        <SmoothMotion />
         <SpeedInsights />
         {process.env.NEXT_PUBLIC_HQ_URL && (
           <Script src={`${process.env.NEXT_PUBLIC_HQ_URL}/t.js`} data-site="shallavar" strategy="afterInteractive" />

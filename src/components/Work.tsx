@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLES, sampleUrl } from "@/lib/site";
+import { calm } from "@/lib/motion";
 
 const SITES = [
   {
@@ -23,7 +24,6 @@ const SITES = [
   })),
 ];
 
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Pick a business and the sheet turns over to a website made for it. */
 export default function Work() {
