@@ -45,7 +45,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "When you visit our website, our own visitor counter records the following without any cookies:",
       [
-        "the page you open, and the website that sent you to us;",
+        "the page you open, and the website or advertisement that sent you to us;",
         "whether you use a phone, tablet or computer, and your country;",
         "taps on our call, WhatsApp, email and booking links;",
         "the time, and a code that changes every day and lets us count visitors.",
@@ -64,9 +64,9 @@ export const PRIVACY: LegalSection[] = [
       "If you accept, we use:",
       [
         "a cookie with a random visitor code, kept for 180 days, which lets us see that the same browser came back. It covers the pages you opened earlier that day, too;",
-        "a short list, kept in your browser, of how you found us, how many times you visited and the last 15 pages you opened. It is sent to us only if you send an enquiry, and is then kept with it.",
+        "a short list, kept in your browser, of how you found us, including the advertisement, how many times and when you visited, the last 15 pages you opened, how long you spent on them, which packages and parts of a page you looked at longest, and whether you tapped our call, WhatsApp or email links. It is sent to us only if you send an enquiry, and is then kept with it, together with your device type and approximate city.",
       ],
-      "With the visitor code we see the pages you open, the times, the website or advertisement that sent you, your device type, your country and approximate city, and taps on our contact links. This does not tell us your name or phone number. If you send us an enquiry, we can link these visits to you, so that we understand what you need. After 180 days we remove the visitor code and city from our visit records.",
+      "With the visitor code we see the pages you open, the times, the website or advertisement that sent you, your device type, your country and approximate city, and taps on our contact links. This does not tell us your name or phone number. If you send us an enquiry, we can link these visits to you, so that we understand what you need, answer the enquiries that look most urgent first, and learn which websites and advertisements bring us customers. A person always decides how we reply to you. After 180 days we remove the visitor code and city from our visit records.",
       "If you reject, we store none of this. We count your visit only without cookies.",
       "You can change your answer at any time with “Cookie settings” at the bottom of every page. Rejecting there removes the visitor code and the list from your browser. Write to us if you also want us to delete the visits already recorded.",
       "We also keep a few small items in your browser that the website needs to work:",

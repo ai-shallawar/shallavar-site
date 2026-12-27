@@ -53,7 +53,7 @@ export default function Packages({ only, quoteHref = "/contact" }: { only?: Pack
       <OfferBanner />
       <div className="pk-row" key={kind}>
         {PACKS[kind].map((p, i) => (
-          <article key={p.name} className={`pk pk${i}`}>
+          <article key={p.name} data-look={`${p.name} ${noun}`} className={`pk pk${i}`}>
             <div className="pk-art">{ART[i]}</div>
             <p className="pk-lv">
               {p.level}

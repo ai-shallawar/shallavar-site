@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { setChosenPack, useBusinessName, useChosenPack } from "@/lib/enquiry-store";
-import { visitSummary } from "@/lib/consent";
+import { visitSummary, visitTrail } from "@/lib/consent";
 import { POLICIES } from "@/lib/legal/shared";
 import { PHONE } from "@/lib/site";
 import Agree from "./Agree";
@@ -58,7 +58,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }), visits: visitSummary() }),
+        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }), visits: visitSummary(), trail: visitTrail() }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {

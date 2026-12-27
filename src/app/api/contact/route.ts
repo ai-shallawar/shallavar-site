@@ -2,7 +2,7 @@ import { after, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { saveEnquiry, type Enquiry } from "@/lib/enquiries";
 import { enquiryHtml, enquiryText } from "@/lib/enquiry-email";
-import { sendToHq } from "@/lib/hq";
+import { sendToHq, trailOf } from "@/lib/hq";
 import { LEGAL_VERSION } from "@/lib/legal/shared";
 import { EMAIL, PHONE } from "@/lib/site";
 
@@ -69,8 +69,8 @@ export async function POST(request: Request) {
   if (enquiry.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(enquiry.email)) return fail("That email address doesn’t look right. Please check it.");
 
   // The city is a guess from the internet address, added only for people who accepted cookies
-  const city = enquiry.visits && request.headers.get("x-vercel-ip-city");
-  if (city) enquiry.visits += `\nCity: ${decodeCity(city)}`;
+  const city = enquiry.visits ? decodeCity(request.headers.get("x-vercel-ip-city") ?? "") : "";
+  if (city) enquiry.visits += `\nCity: ${city}`;
 
   // Also a lead in the HQ dashboard. The visitor waits for it only if saving and email both fail
   const inHq = sendToHq(request, {
@@ -80,6 +80,7 @@ export async function POST(request: Request) {
     wants: enquiry.service,
     facts: [["Business", enquiry.company], ["Budget", enquiry.budget]],
     message: enquiry.message,
+    trail: trailOf(request, raw.trail, city),
   });
   after(() => inHq);
 
