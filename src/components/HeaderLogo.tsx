@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { BUTTERFLY, BUTTERFLY_VIEWBOX, HINGE } from "@/lib/butterfly";
+import { calm } from "@/lib/motion";
 
 const wing = (open: number) =>
   `translate(1690px, 3500px) rotate(${HINGE}deg) scale(1, ${open}) rotate(${-HINGE}deg) translate(-1690px, -3500px)`;
@@ -13,8 +14,7 @@ export default function HeaderLogo({ onClick }: { onClick: () => void }) {
   const name = useRef<HTMLSpanElement>(null);
   const flying = useRef(false);
 
-  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const flap = (beats: number, beat: number) =>
+    const flap = (beats: number, beat: number) =>
     bug.current!.firstElementChild!.animate([{ transform: wing(1) }, { transform: wing(0.3) }, { transform: wing(1) }], {
       duration: beat,
       iterations: beats,

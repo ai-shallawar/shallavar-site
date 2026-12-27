@@ -8,6 +8,7 @@ import { OFFER_PERCENT } from "@/lib/holiday-offer";
 import { useHolidayOffer } from "./HolidayOffer";
 import { useCurrency, useMoney } from "./Money";
 import { inDollars } from "@/lib/currency";
+import { calm } from "@/lib/motion";
 
 const ASK = {
   web: { noun: "website", unit: "Number of components", min: 5, step: 5, max: 120, start: 45, steps: [30, 75], note: COMPONENT_NOTE, extra: "I need an online store, bookings or customer login", extraPack: 2 },
@@ -25,7 +26,7 @@ function Price({ value, plus }: { value: number; plus?: boolean }) {
     const el = ref.current!;
     const from = shown.current;
     shown.current = value;
-    if (from === value || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (from === value || calm()) {
       el.textContent = show(value);
       return;
     }

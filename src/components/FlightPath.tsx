@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { calm } from "@/lib/motion";
 
 const STEPS = [
   { name: "Discover", text: "You tell us your goals. We agree on what to build and what it costs." },
@@ -16,7 +17,7 @@ export default function FlightPath() {
 
   useEffect(() => {
     const fly = box.current!;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = calm();
     const [dotted, solid] = [...fly.querySelectorAll("path")] as SVGPathElement[];
     const steps = [...fly.querySelectorAll("li")];
     let length = 0;

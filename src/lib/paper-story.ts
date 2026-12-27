@@ -1,5 +1,6 @@
 import type * as Three from "three";
 import { BUTTERFLY } from "./butterfly";
+import { calm, glideTo } from "./motion";
 
 /**
  * The home page story: one sheet of paper goes from crumpled ball to sketch,
@@ -217,12 +218,9 @@ const createArtwork = (uiFont: string, handFont: string) => {
   };
 };
 
-/* ---------- The sheet itself: 36 x 16 squares ---------- */
+/* ---------- The sheet itself, as a grid of small squares ---------- */
 
-const COLS = 36;
-const ROWS = 16;
-
-const buildSheet = () => {
+const buildSheet = (COLS: number, ROWS: number) => {
   const flat: number[][] = [];
   const uvs: number[] = [];
   for (let i = 0; i < COLS; i++)
@@ -259,12 +257,30 @@ const buildSheet = () => {
   return { points, uvs };
 };
 
+type Sheet = ReturnType<typeof buildSheet>;
+
+/* ---------- The small butterflies that join in at launch ---------- */
+
+/** [x, y, z, size, colour]. Places are for a wide screen; phones bring them closer together. */
+const FLOCK: [number, number, number, number, string][] = [
+  [-3.4, 0.15, -1, 0.34, "#ffffff"],
+  [-2.3, -0.85, 0.4, 0.24, "#8fc9f7"],
+  [-1.9, 1.35, -0.6, 0.2, "#16325b"],
+  [2.2, 1.2, 0.2, 0.3, "#8fc9f7"],
+  [3.4, 0.2, -0.8, 0.36, "#ffffff"],
+  [2.5, -1.05, 0.5, 0.22, "#ffffff"],
+  [4.1, 1.5, -1.6, 0.26, "#16325b"],
+];
+/** One wing as two triangles: distance from the body, then height. The other wing mirrors it. */
+const SMALL_WING = [[0, 0.12], [1, 0.95], [0.9, 0.05], [0, 0.05], [0.72, -0.1], [0.55, -0.72]];
+const FLOCK_POINTS = FLOCK.length * SMALL_WING.length * 2;
+
 /* ---------- Running the story ---------- */
 
 export type PaperStory = { setName: (name: string) => void; goTo: (progress: number) => void; destroy: () => void };
 
 export const startPaperStory = (home: HTMLElement): PaperStory => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = calm();
   const stage = home.querySelector<HTMLElement>(".stage")!;
   const canvas = home.querySelector<HTMLCanvasElement>("canvas")!;
   const intro = home.querySelector<HTMLElement>(".intro")!;
@@ -288,6 +304,7 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
   let pointerX = 0;
   let pointerY = 0;
   let raf = 0;
+  const started = { at: 0 };
   let render: (time: number) => void = () => {};
   let cleanup3d = () => {};
 
@@ -352,9 +369,90 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
     return true;
   };
 
+  /** Works out where every corner of the paper is at this moment. Both ways of drawing it use this. */
+  const pose = ({ points }: Sheet, positions: Float32Array, small: Float32Array, time: number) => {
+    const t = time / 1000;
+    const mobile = innerWidth <= 900;
+    const open = still ? 1 : ease(300, 2100, time - started.at);
+    const ink = ease(0.1, 0.23, smooth);
+    const fold = ease(0.36, 0.53, smooth);
+    const fly = ease(0.65, 0.84, smooth);
+    const leave = still ? 0 : ease(0.95, 1, smooth);
+    const printedNew = print(ink, ease(0.36, 0.47, smooth), ease(0.66, 0.76, smooth));
+
+    const beat = still ? 0.42 : 0.36 + 0.4 * Math.sin(t * 5.2) * fly;
+    const cosBeat = Math.cos(beat);
+    const sinBeat = Math.sin(beat);
+    const foldAngle = fold * Math.PI * 0.995;
+    const crinkle = (1 - ease(0.08, 0.3, smooth)) * 0.05 + 0.004;
+    const opening = Math.sin(open * Math.PI) * 0.34;
+
+    for (let i = 0; i < points.length; i++) {
+      const { u, v, k, side, ball, wing } = points[i];
+      let x = u;
+      let y = v;
+      let z = k * crinkle + Math.sin(u * 1.4 + t * 1.3) * 0.035 * (1 - fold) + k * opening;
+      if (fold > 0 && Math.abs(u) > 0.5001) {
+        const d = (Math.abs(u) - 0.5) * (1 - 0.14 * fold);
+        x = side * (0.5 + d * Math.cos(foldAngle));
+        z += -d * Math.sin(foldAngle) - fold * (side > 0 ? 0.035 : 0.02);
+      }
+      if (open < 1) {
+        x = mix(ball[0], x, open);
+        y = mix(ball[1], y, open);
+        z = mix(ball[2], z, open);
+      }
+      if (fly > 0) {
+        // Wings hinge at the sides of the body, so they never cut through it
+        x = mix(x, side * (0.085 + wing.length * cosBeat), fly);
+        y = mix(y, wing.y, fly);
+        z = mix(z, wing.z * Math.min(1, wing.length * 4) + wing.length * sinBeat, fly) + Math.sin(fly * Math.PI) * 0.45 * Math.abs(u);
+      }
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+    }
+    // [x, y, scale] for ball/sketch, website, phone and butterfly
+    const poses = mobile
+      ? [[0, -1.02, 0.68], [0, 0.25, 0.8], [0, -0.12, 1.16], [0, 0.02, 0.56]]
+      : [[2.05, -0.05, 1.28], [0, -0.45, 1.5], [2.45, -0.12, 1.95], [0, -0.62, 1.28]];
+    const toSite = ease(0.08, 0.26, smooth);
+    const [px, py, ps] = [0, 1, 2].map((i) => mix(mix(mix(poses[0][i], poses[1][i], toSite), poses[2][i], fold), poses[3][i], fly));
+    const fit = mobile ? 1 : Math.min(1, stage.clientWidth / stage.clientHeight / 1.5);
+    const bob = still ? 0 : Math.sin(t * 1.5) * 0.06 * (1 + fly * 1.6);
+    const at = [px * fit + (still ? 0 : Math.sin(t * 0.7) * 0.16 * fly), py + bob + leave * 4.2, 0];
+    const scale = ps * Math.max(0.7, fit) * mix(0.86, 1, open);
+    const spin = (1 - open) * -2.6 + (fly > 0 && fly < 1 ? Math.PI * 2 * fly : 0);
+    const turn = [
+      mix(-0.16, -0.05, toSite) - fly * 0.62 - pointerY * 0.14 + (1 - open) * 0.8,
+      mix(-0.34, 0.12, toSite) * (1 - fold) + fold * (1 - fly) * (-0.3 + Math.sin(t * 0.8) * 0.12) + spin + pointerX * 0.22,
+      mix(0.07, -0.02, toSite) - fly * 0.24,
+    ];
+
+    // The small butterflies burst out of the big one, then drift around it
+    const out = ease(0.76, 0.93, smooth);
+    let n = 0;
+    FLOCK.forEach(([fx, fy, fz, size], b) => {
+      const drift = still ? 0 : t * (0.5 + b * 0.07) + b * 1.9;
+      const x = mix(at[0], fx * (mobile ? 0.28 : fit) + Math.sin(drift) * (mobile ? 0.08 : 0.22), out);
+      const y = mix(at[1], fy * (mobile ? (fy > 0 ? 1.1 : 0.9) : 1) + Math.cos(drift * 1.3) * 0.16, out) + leave * (3 + b * 0.5);
+      const s = size * out * (mobile ? 0.8 : 1);
+      const flap = still ? 0.5 : 0.5 + 0.75 * Math.sin(t * (8 + b * 0.6) + b);
+      const lean = Math.sin(drift) * 0.35 + (fx > 0 ? -0.3 : 0.3);
+      [-1, 1].forEach((way) =>
+        SMALL_WING.forEach(([far, up]) => {
+          const wx = way * far * Math.cos(flap) * s;
+          const wy = up * s;
+          small[n++] = x + wx * Math.cos(lean) - wy * Math.sin(lean);
+          small[n++] = y + wx * Math.sin(lean) + wy * Math.cos(lean);
+          small[n++] = mix(0, fz, out) + far * Math.sin(flap) * s;
+        }));
+    });
+    return { printedNew, at, scale, turn, body: Math.max(0.001, ease(0.3, 0.62, fly)), navy: ease(0.86, 1, fold) * (1 - ease(0, 0.25, fly)) };
+  };
+
   const setup3d = (T: typeof Three) => {
     const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    const started = performance.now();
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(35, 1, 0.1, 50);
     camera.position.z = 9;
@@ -369,7 +467,8 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
     rim.position.set(5, -2, -3);
     scene.add(sun, rim);
 
-    const { points, uvs } = buildSheet();
+    const sheet = buildSheet(36, 16);
+    const { points, uvs } = sheet;
     const positions = new Float32Array(points.length * 3);
     const geometry = new T.BufferGeometry();
     geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
@@ -400,79 +499,55 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
     paper.add(body);
     scene.add(paper);
 
+    const small = new Float32Array(FLOCK_POINTS * 3);
+    const flockGeometry = new T.BufferGeometry();
+    flockGeometry.setAttribute("position", new T.BufferAttribute(small, 3));
+    const tints = FLOCK.flatMap(([, , , , colour]) => {
+      const c = new T.Color(colour).convertSRGBToLinear();
+      return Array.from({ length: SMALL_WING.length * 2 }, (_, i) => {
+        const shade = i < SMALL_WING.length ? 0.86 : 1;
+        return [c.r * shade, c.g * shade, c.b * shade];
+      }).flat();
+    });
+    flockGeometry.setAttribute("color", new T.BufferAttribute(new Float32Array(tints), 3));
+    const flock = new T.Mesh(flockGeometry, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }));
+    flock.frustumCulled = false;
+    scene.add(flock);
+
     const paperWhite = new T.Color(0xf4f8fc);
     const navy = new T.Color(0x16325b);
 
+    let slow = 0;
+    let before = 0;
     render = (time) => {
-      const t = time / 1000;
-      const mobile = innerWidth <= 900;
-      const open = still ? 1 : ease(300, 2100, time - started);
-      const ink = ease(0.1, 0.23, smooth);
-      const fold = ease(0.36, 0.53, smooth);
-      const fly = ease(0.65, 0.84, smooth);
-      const leave = still ? 0 : ease(0.95, 1, smooth);
-      if (print(ink, ease(0.36, 0.47, smooth), ease(0.66, 0.76, smooth))) texture.needsUpdate = true;
-
-      const beat = still ? 0.42 : 0.36 + 0.4 * Math.sin(t * 5.2) * fly;
-      const cosBeat = Math.cos(beat);
-      const sinBeat = Math.sin(beat);
-      const foldAngle = fold * Math.PI * 0.995;
-      const crinkle = (1 - ease(0.08, 0.3, smooth)) * 0.05 + 0.004;
-      const opening = Math.sin(open * Math.PI) * 0.34;
-
-      for (let i = 0; i < points.length; i++) {
-        const { u, v, k, side, ball, wing } = points[i];
-        let x = u;
-        let y = v;
-        let z = k * crinkle + Math.sin(u * 1.4 + t * 1.3) * 0.035 * (1 - fold) + k * opening;
-        if (fold > 0 && Math.abs(u) > 0.5001) {
-          const d = (Math.abs(u) - 0.5) * (1 - 0.14 * fold);
-          x = side * (0.5 + d * Math.cos(foldAngle));
-          z += -d * Math.sin(foldAngle) - fold * (side > 0 ? 0.035 : 0.02);
-        }
-        if (open < 1) {
-          x = mix(ball[0], x, open);
-          y = mix(ball[1], y, open);
-          z = mix(ball[2], z, open);
-        }
-        if (fly > 0) {
-          // Wings hinge at the sides of the body, so they never cut through it
-          x = mix(x, side * (0.085 + wing.length * cosBeat), fly);
-          y = mix(y, wing.y, fly);
-          z = mix(z, wing.z * Math.min(1, wing.length * 4) + wing.length * sinBeat, fly) + Math.sin(fly * Math.PI) * 0.45 * Math.abs(u);
-        }
-        positions[i * 3] = x;
-        positions[i * 3 + 1] = y;
-        positions[i * 3 + 2] = z;
-      }
+      const p = pose(sheet, positions, small, time);
+      if (p.printedNew) texture.needsUpdate = true;
       geometry.attributes.position.needsUpdate = true;
       geometry.computeVertexNormals();
-      backMaterial.color.copy(paperWhite).lerp(navy, ease(0.86, 1, fold) * (1 - ease(0, 0.25, fly)));
-      body.scale.setScalar(Math.max(0.001, ease(0.3, 0.62, fly)));
-
-      // [x, y, scale] for ball/sketch, website, phone and butterfly
-      const poses = mobile
-        ? [[0, -1.02, 0.68], [0, 0.25, 0.8], [0, -0.12, 1.16], [0, 0.02, 0.56]]
-        : [[2.05, -0.05, 1.28], [0, -0.45, 1.5], [2.45, -0.12, 1.95], [0, -0.62, 1.28]];
-      const toSite = ease(0.08, 0.26, smooth);
-      const [px, py, ps] = [0, 1, 2].map((i) => mix(mix(mix(poses[0][i], poses[1][i], toSite), poses[2][i], fold), poses[3][i], fly));
-      const fit = mobile ? 1 : Math.min(1, camera.aspect / 1.5);
-      const bob = still ? 0 : Math.sin(t * 1.5) * 0.06 * (1 + fly * 1.6);
-      paper.position.set(px * fit + (still ? 0 : Math.sin(t * 0.7) * 0.16 * fly), py + bob + leave * 4.2, 0);
-      paper.scale.setScalar(ps * Math.max(0.7, fit) * mix(0.86, 1, open));
-      const spin = (1 - open) * -2.6 + (fly > 0 && fly < 1 ? Math.PI * 2 * fly : 0);
-      paper.rotation.set(
-        mix(-0.16, -0.05, toSite) - fly * 0.62 - pointerY * 0.14 + (1 - open) * 0.8,
-        mix(-0.34, 0.12, toSite) * (1 - fold) + fold * (1 - fly) * (-0.3 + Math.sin(t * 0.8) * 0.12) + spin + pointerX * 0.22,
-        mix(0.07, -0.02, toSite) - fly * 0.24,
-      );
+      flockGeometry.attributes.position.needsUpdate = true;
+      backMaterial.color.copy(paperWhite).lerp(navy, p.navy);
+      body.scale.setScalar(p.body);
+      paper.position.set(p.at[0], p.at[1], p.at[2]);
+      paper.scale.setScalar(p.scale);
+      paper.rotation.set(p.turn[0], p.turn[1], p.turn[2]);
       renderer.render(scene, camera);
+      // On a slow graphics card, fewer pixels keep the movement smooth
+      const gap = time - before;
+      before = time;
+      if (gap > 0 && gap < 200) slow = gap > 24 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 30 && ratio > 0.75) {
+        ratio = Math.max(0.75, ratio * 0.7);
+        slow = 0;
+        resize();
+      }
     };
 
+
+    let ratio = Math.min(devicePixelRatio || 1, 2);
     const resize = () => {
       const w = stage.clientWidth;
       const h = stage.clientHeight;
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -481,7 +556,14 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
     const observer = new ResizeObserver(resize);
     observer.observe(stage);
     resize();
+    // If the browser drops 3D midway, carry on without it
+    const lost = () => {
+      cleanup3d();
+      setupPainted();
+    };
+    canvas.addEventListener("webglcontextlost", lost, { signal });
     cleanup3d = () => {
+      canvas.removeEventListener("webglcontextlost", lost);
       observer.disconnect();
       scene.traverse((o) => {
         const mesh = o as Three.Mesh;
@@ -494,19 +576,156 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
     };
   };
 
-  /** Without WebGL the same artwork is shown as a flat card. */
-  const setupFlat = () => {
-    const flat = document.createElement("canvas");
-    flat.className = "flat";
-    flat.width = TEX_W;
-    flat.height = TEX_H;
-    stage.insertBefore(flat, intro);
-    const q = flat.getContext("2d")!;
-    render = () => {
-      if (print(ease(0.1, 0.23, smooth), ease(0.36, 0.47, smooth), ease(0.66, 0.76, smooth))) q.drawImage(printed.canvas, 0, 0);
+  /** Without WebGL, the same folding paper is painted triangle by triangle on an ordinary canvas. */
+  const setupPainted = () => {
+    const painted = document.createElement("canvas");
+    painted.className = "painted";
+    painted.setAttribute("aria-hidden", "true");
+    canvas.after(painted);
+    const q = painted.getContext("2d")!;
+    const sheet = buildSheet(18, 8);
+    const { points, uvs } = sheet;
+    const positions = new Float32Array(points.length * 3);
+    const small = new Float32Array(FLOCK_POINTS * 3);
+    const spots = new Float32Array(points.length * 3);
+    const order = Array.from({ length: points.length / 3 }, (_, i) => ({ i: i * 3, z: 0 }));
+    const sun = [-0.384, 0.512, 0.768];
+    let w = 0;
+    let h = 0;
+    let ratio = Math.min(devicePixelRatio || 1, 1.5);
+    let slow = 0;
+    let before = 0;
+    dirty = true;
+
+    const resize = () => {
+      w = stage.clientWidth;
+      h = stage.clientHeight;
+      painted.width = w * ratio;
+      painted.height = h * ratio;
+      if (still) render(0);
     };
-    render(0);
-    cleanup3d = () => flat.remove();
+
+    render = (time) => {
+      const p = pose(sheet, positions, small, time);
+      const [cx, cy, cz] = p.turn.map(Math.cos);
+      const [sx, sy, sz] = p.turn.map(Math.sin);
+      const place = (x: number, y: number, z: number) => {
+        const x1 = x * cz - y * sz;
+        const y1 = x * sz + y * cz;
+        const x2 = x1 * cy + z * sy;
+        const z2 = z * cy - x1 * sy;
+        return [x2 * p.scale + p.at[0], (y1 * cx - z2 * sx) * p.scale + p.at[1], (y1 * sx + z2 * cx) * p.scale + p.at[2]];
+      };
+      const lens = h / 2 / Math.tan((17.5 * Math.PI) / 180);
+      const seen = ([x, y, z]: number[]) => [w / 2 + (x * lens) / (9 - z), h / 2 - (y * lens) / (9 - z)];
+
+      q.setTransform(ratio, 0, 0, ratio, 0, 0);
+      q.clearRect(0, 0, w, h);
+      q.lineJoin = "round";
+
+      for (let i = 0; i < points.length; i++) spots.set(place(positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]), i * 3);
+      for (const o of order) o.z = spots[o.i * 3 + 2] + spots[o.i * 3 + 5] + spots[o.i * 3 + 8];
+      order.sort((a, b) => a.z - b.z);
+
+      const plain = `rgb(${[[244, 22], [248, 50], [252, 91]].map(([from, to]) => Math.round(mix(from, to, p.navy)))})`;
+      for (const { i } of order) {
+        const [ax, ay, az, bx, by, bz, ox, oy, oz] = spots.subarray(i * 3, i * 3 + 9);
+        const [x0, y0] = seen([ax, ay, az]);
+        const [x1, y1] = seen([bx, by, bz]);
+        const [x2, y2] = seen([ox, oy, oz]);
+        const facing = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0) < 0;
+        let nx = (by - ay) * (oz - az) - (bz - az) * (oy - ay);
+        let ny = (bz - az) * (ox - ax) - (bx - ax) * (oz - az);
+        let nz = (bx - ax) * (oy - ay) - (by - ay) * (ox - ax);
+        const size = (Math.hypot(nx, ny, nz) || 1) * (facing ? 1 : -1);
+        nx /= size;
+        ny /= size;
+        nz /= size;
+        const light = Math.min(1, 0.66 + 0.46 * Math.max(0, nx * sun[0] + ny * sun[1] + nz * sun[2])) ** 0.45;
+
+        // Each triangle is grown by half a pixel or so, which hides the joins
+        const mx = (x0 + x1 + x2) / 3;
+        const my = (y0 + y1 + y2) / 3;
+        const grow = (x: number, y: number) => {
+          const d = Math.hypot(x - mx, y - my) || 1;
+          return [x + ((x - mx) / d) * 0.9, y + ((y - my) / d) * 0.9] as const;
+        };
+        q.beginPath();
+        q.moveTo(...grow(x0, y0));
+        q.lineTo(...grow(x1, y1));
+        q.lineTo(...grow(x2, y2));
+        q.closePath();
+        if (facing) {
+          const [u0, v0, u1, v1, u2, v2] = [0, 1, 2].flatMap((c) => [uvs[(i + c) * 2] * TEX_W, (1 - uvs[(i + c) * 2 + 1]) * TEX_H]);
+          const det = (u1 - u0) * (v2 - v0) - (u2 - u0) * (v1 - v0);
+          const a = ((x1 - x0) * (v2 - v0) - (x2 - x0) * (v1 - v0)) / det;
+          const b = ((y1 - y0) * (v2 - v0) - (y2 - y0) * (v1 - v0)) / det;
+          const c = ((x2 - x0) * (u1 - u0) - (x1 - x0) * (u2 - u0)) / det;
+          const d = ((y2 - y0) * (u1 - u0) - (y1 - y0) * (u2 - u0)) / det;
+          const left = Math.max(0, Math.min(u0, u1, u2) - 6);
+          const top = Math.max(0, Math.min(v0, v1, v2) - 6);
+          const wide = Math.min(TEX_W, Math.max(u0, u1, u2) + 6) - left;
+          const tall = Math.min(TEX_H, Math.max(v0, v1, v2) + 6) - top;
+          q.save();
+          q.clip();
+          q.transform(a, b, c, d, x0 - a * u0 - c * v0, y0 - b * u0 - d * v0);
+          q.drawImage(printed.canvas, left, top, wide, tall, left, top, wide, tall);
+          q.restore();
+        } else {
+          q.fillStyle = plain;
+          q.fill();
+        }
+        if (light < 0.995) {
+          q.fillStyle = `rgba(16,38,72,${(1 - light).toFixed(3)})`;
+          q.fill();
+        }
+      }
+
+      if (p.body > 0.01) {
+        const at = (x: number, y: number) => seen(place(x * p.body, y * p.body, 0.1)) as [number, number];
+        q.fillStyle = q.strokeStyle = "#e9f1f9";
+        q.beginPath();
+        [[0, 0.75], [0.115, 0.33], [0, -0.92], [-0.115, 0.33]].forEach(([x, y]) => q.lineTo(...at(x, y)));
+        q.fill();
+        q.lineWidth = Math.max(1, (0.028 * p.scale * p.body * lens) / 9);
+        [-1, 1].forEach((way) => {
+          q.beginPath();
+          q.moveTo(...at(0, 0.65));
+          q.quadraticCurveTo(...at(way * 0.1, 1.1), ...at(way * 0.42, 1.32));
+          q.stroke();
+          q.beginPath();
+          q.arc(...at(way * 0.42, 1.32), q.lineWidth * 1.6, 0, 7);
+          q.fill();
+        });
+      }
+
+      FLOCK.forEach(([, , , , colour], b) => {
+        q.fillStyle = colour;
+        for (let k = 0; k < SMALL_WING.length * 2; k += 3) {
+          const from = (b * SMALL_WING.length * 2 + k) * 3;
+          q.beginPath();
+          for (let c = 0; c < 9; c += 3) q.lineTo(...(seen([small[from + c], small[from + c + 1], small[from + c + 2]]) as [number, number]));
+          q.fill();
+        }
+      });
+
+      const gap = time - before;
+      before = time;
+      if (gap > 0 && gap < 200) slow = gap > 24 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 30 && ratio > 0.75) {
+        ratio = Math.max(0.75, ratio * 0.7);
+        slow = 0;
+        resize();
+      }
+    };
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(stage);
+    resize();
+    cleanup3d = () => {
+      observer.disconnect();
+      painted.remove();
+    };
   };
 
   const goTo = (value: number) => {
@@ -514,7 +733,7 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
       progress = smooth = value;
       showStage();
       render(0);
-    } else scrollTo({ top: value * travel(), behavior: "smooth" });
+    } else glideTo(value * travel());
   };
 
   if (still) {
@@ -550,8 +769,11 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
       return fold ? fold[progress < fold[1] ? 0 : 2] : progress;
     };
 
+    let last = 0;
     const loop = (time: number) => {
       raf = requestAnimationFrame(loop);
+      const frames = Math.min(4, (time - last) / 16.7);
+      last = time;
       if (scrollY > home.offsetHeight) {
         if (root.dataset.nav !== "off") showStage();
         return;
@@ -562,7 +784,8 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
         movedAt = time;
       }
       const resting = time - movedAt > 160;
-      smooth += ((resting ? settled() : progress) - smooth) * (resting ? 0.07 : 0.11);
+      // The same speed on 60 and 120 Hz screens
+      smooth += ((resting ? settled() : progress) - smooth) * (1 - (resting ? 0.93 : 0.86) ** frames);
       showStage();
       render(time);
     };
@@ -581,12 +804,14 @@ export const startPaperStory = (home: HTMLElement): PaperStory => {
       draw(label());
     }
     dirty = true;
+    started.at = performance.now();
     try {
       const T = await three;
       await breathe();
+      started.at = performance.now();
       if (!signal.aborted) setup3d(T);
     } catch {
-      if (!signal.aborted) setupFlat();
+      if (!signal.aborted) setupPainted();
     }
   };
   prepare();
