@@ -117,8 +117,8 @@ export default function Chatbot({ config, icon, arrival, onLead, onBook }: Props
   return (
     <>
       <button ref={opener} type="button" className="cb-open" style={colors} onClick={open} aria-haspopup="dialog">
-        {icon}
-        <span>{config.openLabel}</span>
+        <span className="cb-badge">{icon}</span>
+        <span className="cb-label">{config.openLabel}</span>
       </button>
 
       {hello.shown && (
@@ -143,7 +143,7 @@ export default function Chatbot({ config, icon, arrival, onLead, onBook }: Props
 
       <div ref={panel} popover="manual" role="dialog" aria-label={`Chat with ${config.name}`} tabIndex={-1} className="cb" style={colors} onKeyDown={(e) => e.key === "Escape" && close()}>
         <div className={thinking ? "cb-top busy" : "cb-top"}>
-          {icon}
+          <span className="cb-badge">{icon}</span>
           <div>
             <strong>{config.name}</strong>
             <span>{config.tagline}</span>
