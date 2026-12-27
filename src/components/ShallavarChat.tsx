@@ -20,6 +20,11 @@ export default function ShallavarChat() {
   const bot = shallavarBot(offerText);
   const steps = Object.fromEntries(Object.entries(bot.steps).map(([key, step]) => [key, { ...step, say: step.say.map(money) }]));
 
+  const smart = async (question: string) => {
+    const found = await bot.smart?.(question, "");
+    return found ? { ...found, say: found.say.map(money) } : null;
+  };
+
   const send = async (lead: BotLead): Promise<LeadResult> => {
     const res = await fetch("/api/contact", {
       method: "POST",
@@ -32,5 +37,5 @@ export default function ShallavarChat() {
       : { ok: false, text: body.error ?? `That didn’t send. Please call us on ${PHONE}.` };
   };
 
-  return <Chatbot config={{ ...bot, steps }} icon={<Butterfly />} onLead={send} />;
+  return <Chatbot config={{ ...bot, steps, smart }} icon={<Butterfly />} arrival={<span className="cb-arrive cb-paper" aria-hidden="true"><i /><i /></span>} onLead={send} />;
 }
