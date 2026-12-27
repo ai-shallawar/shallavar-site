@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import CrmFit from "@/components/CrmFit";
+import CrmPlans from "@/components/CrmPlans";
 import CrmTour from "@/components/CrmTour";
 import EnquiryForm from "@/components/EnquiryForm";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
-import { CRM_FAQS, CRM_FEATURES, CRM_NEED, CRM_URL } from "@/lib/crm";
-import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
+import { CRM_FAQS, CRM_FEATURES, CRM_NEED, CRM_PLANS, CRM_URL } from "@/lib/crm";
+import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema, SITE_URL } from "@/lib/seo";
 import { PHONE, TEL } from "@/lib/site";
 
-const DESCRIPTION = "A simple CRM for small teams in India. Keep every enquiry in one list, reply on WhatsApp with a ready message, and never lose a follow-up. Book a free demo.";
+const DESCRIPTION = "A simple CRM for small teams in India. Keep every enquiry in one list, reply on WhatsApp and never miss a follow-up. From ₹999 a month. Book a free demo.";
 
 export const metadata = pageMeta({
   path: "/crm",
@@ -18,10 +19,18 @@ export const metadata = pageMeta({
   keywords: ["simple CRM for small business", "WhatsApp CRM India", "lead management software Bangalore", "CRM for interior designers", "CRM for clinics"],
 });
 
+const OFFERS = CRM_PLANS.map((p) => ({
+  "@type": "Offer",
+  name: p.name,
+  description: `Up to ${p.people} people`,
+  url: `${SITE_URL}/crm#price`,
+  priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", price: p.price, unitText: "month", valueAddedTaxIncluded: false },
+}));
+
 export default function CrmPage() {
   return (
     <>
-      <JsonLd data={serviceSchema("Shallavar CRM", DESCRIPTION, "/crm")} />
+      <JsonLd data={{ ...serviceSchema("Shallavar CRM", DESCRIPTION, "/crm"), offers: OFFERS }} />
       <JsonLd data={breadcrumbSchema([["CRM", "/crm"]])} />
       <JsonLd data={faqSchema(CRM_FAQS)} />
       <header className="hd art t-sky">
@@ -67,9 +76,13 @@ export default function CrmPage() {
           <p className="links"><Link href="/terms#crm">Read the CRM terms</Link><Link href="/privacy#crm">How we keep CRM data</Link></p>
         </div>
       </section>
-      <div className="t-air">
-        <FAQ title="Before you ask" items={CRM_FAQS} />
-      </div>
+      <section className="sec t-air" id="price">
+        <div className="w">
+          <h2>Simple monthly prices</h2>
+          <CrmPlans />
+        </div>
+      </section>
+      <FAQ title="Before you ask" items={CRM_FAQS} />
       <section className="sec con" id="demo">
         <div className="w">
           <div>

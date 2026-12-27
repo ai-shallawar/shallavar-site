@@ -5,6 +5,7 @@ import CrmTour from "@/components/CrmTour";
 import EnquiryForm from "@/components/EnquiryForm";
 import FAQ from "@/components/FAQ";
 import FlightPath from "@/components/FlightPath";
+import Money from "@/components/Money";
 import Packages from "@/components/Packages";
 import PaperStory from "@/components/PaperStory";
 import ServiceFold from "@/components/ServiceFold";
@@ -40,7 +41,7 @@ export default function Home() {
       <section className="sec" id="crm">
         <div className="w">
           <h2>Then look after the people who enquire</h2>
-          <p className="lead">Shallavar CRM is our own app for small teams. It keeps every enquiry in one list, with the WhatsApp message ready to send.</p>
+          <p className="lead">Shallavar CRM is our own app for small teams. It keeps every enquiry in one list, with the WhatsApp message ready to send. <Money text="From ₹999 a month." /></p>
           <CrmTour />
           <div className="row ct-go">
             <Link className="btn" href="/crm#demo">Book a free demo</Link>

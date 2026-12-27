@@ -1,4 +1,4 @@
-import { CRM_NEED } from "@/lib/crm";
+import { CRM_NEED, CRM_PRICE } from "@/lib/crm";
 import { POLICIES } from "@/lib/legal/shared";
 import { DESIGN_FIRST, FAQS, PACKS, PHONE, SAMPLES, packPrice, rupees, sampleUrl, type Pack, type PackKind } from "@/lib/site";
 import { plain } from "./match";
@@ -21,7 +21,7 @@ const MENU = { label: "Main menu", step: "menu" };
 const CRM_SAY = [
   "Shallavar CRM keeps every enquiry in one list. The WhatsApp message is ready to send, and the name comes back when it is time to follow up.",
   "You can share leads with your team and see who did what. It works on phone and computer.",
-  "The price depends on how many people will use it. We show it to you in a free demo.",
+  CRM_PRICE,
 ];
 const CRM_LINKS = [{ label: "See the CRM", href: "/crm" }];
 const CRM_OPTIONS = [{ label: "Book a free demo", step: "crmcall" }, MENU];
@@ -126,7 +126,7 @@ export const shallavarBot = (offer: string | null): BotConfig => ({
     },
     price: {
       say: ["The price is fixed before we start. Which prices do you want to see?"],
-      options: [{ label: "Website prices", step: "webprice" }, { label: "App prices", step: "app" }, { label: "Design only", step: "design" }, { label: "Chatbot price", step: "chatbot" }, MENU],
+      options: [{ label: "Website prices", step: "webprice" }, { label: "App prices", step: "app" }, { label: "Design only", step: "design" }, { label: "Chatbot price", step: "chatbot" }, { label: "CRM price", step: "crm" }, MENU],
     },
     webprice: {
       say: ["We have three website packages:", ...(offer ? [offer] : []), ...packs("web", offer !== null), "GST is extra where it applies."],

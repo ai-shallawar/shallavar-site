@@ -1,5 +1,7 @@
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import CrmPlans from "@/components/CrmPlans";
 import CTA from "@/components/CTA";
 import FAQ from "@/components/FAQ";
 import PriceEstimator from "@/components/PriceEstimator";
@@ -36,7 +38,15 @@ export default function PricingPage() {
           <Packages />
         </div>
       </section>
-      <FAQ items={FAQS.slice(0, 5)} />
+      <section className="sec" id="crm">
+        <div className="w">
+          <h2>Shallavar CRM</h2>
+          <p className="lead">Our app that keeps your enquiries in one list and reminds you to follow up. Take it with a website or on its own.</p>
+          <CrmPlans href="/crm#demo" />
+          <p className="links"><Link href="/crm">See how the CRM works</Link></p>
+        </div>
+      </section>
+      <div className="t-air"><FAQ items={FAQS.slice(0, 5)} /></div>
       <CTA title="Not sure yet? Ask us" text="Tell us your idea on a free 30-minute call. We’ll say which package you need, and what you don’t." />
     </>
   );
