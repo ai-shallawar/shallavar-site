@@ -1,3 +1,5 @@
+import Money from "./Money";
+
 export default function FAQ({ title = "Questions people ask us", items }: { title?: string; items: { q: string; a: string }[] }) {
   return (
     <section className="sec" id="faq">
@@ -7,7 +9,7 @@ export default function FAQ({ title = "Questions people ask us", items }: { titl
           {items.map((f) => (
             <details key={f.q}>
               <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <p><Money text={f.a} /></p>
             </details>
           ))}
         </div>

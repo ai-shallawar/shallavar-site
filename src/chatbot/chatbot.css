@@ -1,0 +1,42 @@
+/* Reusable chatbot. Colours come from the config through --cb-main, --cb-dark and --cb-soft. */
+.cb,.cb-open{--main:var(--cb-main,#d9265a);--dark:var(--cb-dark,#16325b);--soft:var(--cb-soft,#e3f2fe)}
+.cb-open{position:fixed;right:24px;bottom:88px;z-index:15;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px 0 14px;border:0;border-radius:99px;background:var(--dark);color:#fff;font-weight:650;font-size:18px;box-shadow:0 6px 20px #16325b40;transition:transform .2s}
+.cb-open:hover{transform:translateY(-2px)}.cb-open svg{width:32px;height:32px;margin:0;padding:3px;border-radius:50%;background:#fff}.cb-open span{padding-top:4px}
+
+.cb{position:fixed;inset:auto 24px 24px auto;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100dvh - 48px));margin:0;padding:0;border:0;border-radius:24px;overflow:hidden;background:#fff;color:var(--dark);font-size:17px;line-height:1.45;box-shadow:0 24px 70px #0a1c3659}
+.cb:popover-open{display:flex;flex-direction:column;animation:cb-in .28s cubic-bezier(.2,.8,.2,1)}
+.cb:focus{outline:0}
+@keyframes cb-in{from{opacity:0;transform:translateY(20px)}}
+.cb-top{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 18px;background:var(--dark);color:#fff}
+.cb-top>svg{width:44px;height:44px;padding:5px;border-radius:50%;background:#fff;flex:none}
+.cb-top div{flex:1;padding-top:4px}.cb-top strong{display:block;font-size:20px;line-height:1.15}.cb-top span{font-size:15px}
+.cb-top button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:inherit}
+.cb :focus-visible{outline:3px solid var(--main);outline-offset:2px}.cb-top :focus-visible{outline-color:#fff}
+
+.cb-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+.cb-msgs{display:grid;gap:12px}
+.cb-bot,.cb-me{max-width:88%;padding:12px 16px 9px;border-radius:18px;overflow-wrap:anywhere}
+.cb-bot{justify-self:start;background:var(--soft);border-bottom-left-radius:4px}
+.cb-me{justify-self:end;background:var(--dark);color:#fff;border-bottom-right-radius:4px}
+.cb-bot p+p{margin-top:8px}.cb-bot ul{margin-top:6px}
+.cb-bot a{display:block;padding:9px 0 5px;font-weight:650;text-underline-offset:4px}
+.cb-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cb-options button{min-height:44px;padding:4px 16px 0;border:2px solid var(--dark);border-radius:99px;background:#fff;color:var(--dark);font-size:16px;font-weight:600;text-align:left}
+.cb-options button:hover{background:var(--soft)}
+
+.cb input{width:100%;height:48px;padding:4px 14px 0;border:2px solid #7f97b3;border-radius:12px;background:#fff;color:inherit;font-size:17px}
+.cb-lead{display:grid;gap:12px;margin-top:16px}.cb-lead label{font-weight:600}.cb-lead p{font-size:14px}
+.cb-lead button,.cb-end button{min-height:48px;padding:4px 20px 0;border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:650}
+.cb-lead button:disabled{opacity:.65;cursor:progress}
+.cb-lead .cb-error{color:#a8123f;font-size:16px;font-weight:600}.cb-error:empty{display:none}
+.cb-trap{position:absolute;left:-9999px}
+.cb-end{padding:12px 18px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #16325b22}
+.cb-end form{display:flex;gap:8px}
+.cb-end a{display:block;padding:12px 0 6px;text-align:center;font-size:16px;font-weight:600;text-underline-offset:4px}
+
+@media(max-width:900px){
+ .cb-open{position:static;justify-content:center;width:52px;min-height:48px;padding:0;border-radius:14px;box-shadow:none}
+ .cb-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:600px){.cb{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0}}
+@media(prefers-reduced-motion:reduce){.cb:popover-open{animation:none}}

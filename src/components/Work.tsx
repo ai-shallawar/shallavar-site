@@ -2,21 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-
-const SAMPLES: [id: string, label: string][] = [
-  ["dental", "Dental clinic"],
-  ["skin", "Skin and hair clinic"],
-  ["physio", "Physiotherapy"],
-  ["homeopathy", "Homeopathy"],
-  ["child", "Child specialist"],
-  ["ayurveda", "Ayurveda"],
-  ["pet", "Pet clinic"],
-  ["gynae", "Women’s clinic"],
-  ["clinic", "Family clinic"],
-  ["law", "Law firm"],
-  ["realestate", "Real estate"],
-];
-const sample = (id: string, size: string) => `https://${id}-${size}.shallavar.com`;
+import { SAMPLES, sampleUrl } from "@/lib/site";
 
 const SITES = [
   {
@@ -30,9 +16,9 @@ const SITES = [
     label,
     text: "A sample we made. Yours gets your own name, photos, colours and services.",
     links: [
-      ["Premium site", sample(id, "pro")],
-      ["Full site", sample(id, "medium")],
-      ["One page", sample(id, "basic")],
+      ["Premium site", sampleUrl(id, "pro")],
+      ["Full site", sampleUrl(id, "medium")],
+      ["One page", sampleUrl(id, "basic")],
     ],
   })),
 ];
