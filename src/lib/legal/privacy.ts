@@ -8,7 +8,7 @@ export const PRIVACY: LegalSection[] = [
     title: "About this policy",
     body: [
       `This policy explains what personal details Shallavar Technologies, ${ADDRESS}, collects, why we collect them, who can see them, how long we keep them and what you can ask us to do.`,
-      "It covers shallavar.com, our website chat, our enquiry forms, our quotation links, our sample websites, and our calls, emails and WhatsApp messages with you.",
+      "It covers shallavar.com, our website chat, our enquiry forms, our quotation links, our sample websites, Shallavar CRM, and our calls, emails and WhatsApp messages with you.",
       "It does not cover websites and apps that we build for our clients. Each client decides how those are used and has its own privacy policy.",
       "We follow the Indian laws that apply to us, including the Information Technology Act, 2000 and its rules, and the Digital Personal Data Protection Act, 2023 as its parts come into force.",
     ],
@@ -116,7 +116,8 @@ export const PRIVACY: LegalSection[] = [
       "We use these kinds of companies to run our business. They handle details for us or under their own terms:",
       [
         "website hosting, speed measurement and technical logs: Vercel;",
-        "database for enquiries and visitor counts: Neon;",
+        "database for enquiries, visitor counts and Shallavar CRM: Neon;",
+        "hosting for Shallavar CRM: Netlify;",
         "sending enquiry emails: Resend;",
         "email, documents, sheets and billing records: Google;",
         "messages and calls: WhatsApp and telephone companies;",
@@ -146,6 +147,7 @@ export const PRIVACY: LegalSection[] = [
       [
         "Enquiries that do not become projects: while we may still be able to help you, or until you ask us to delete them.",
         "Quotations, invoices and accounts: for the time that tax and accounting laws require. GST law asks for at least 72 months from the due date of the annual return for that year.",
+        "Leads kept in Shallavar CRM: while the business has a plan, and for at least 90 days after it ends, unless that business asks us to delete them sooner.",
         "Project files and messages: during the project, and afterwards for support, legal and record purposes.",
         "Visitor counts: for as long as they help us to compare how our website is used. If you accepted cookies, the visitor code and city are removed after 180 days.",
         "Requests to stop messages: as long as needed, so that we remember not to contact you.",
@@ -204,6 +206,22 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "When we build or support a client’s website or app, we may see details of that client’s customers. We use them only as the client asks and only for that work.",
       "If you are a customer of one of our clients, please contact that business about your details. If you write to us, we will pass your request on where we can.",
+    ],
+  },
+  {
+    id: "crm",
+    title: "Shallavar CRM",
+    body: [
+      "Businesses use Shallavar CRM, at crm.shallavar.com, to keep details of people who may buy from them. Each business decides whose details it keeps and why. We keep them for that business and act on its instructions.",
+      [
+        "About the business and its team, we keep the business name, the names, email addresses and phone numbers of its people, its plan, and what each person does with a lead, such as a message, call or note, with the time.",
+        "About its leads, we keep what the business adds or what a person writes in its enquiry form, such as a name, phone number, email, area and what they need.",
+        "In our own screens we see the business, its owner’s contact details, its plan, how many people and leads it has, and when it was last used. We look at the leads themselves only to fix a problem, when the business asks us to, or when the law requires it.",
+        "Each business’s leads are kept apart from those of other businesses. We do not sell them or use them for our own marketing.",
+        "Team members sign in with Google. We receive their email address, never their password.",
+        "The CRM uses cookies only to keep people signed in and to remember how they left the menu. Our visitor counter does not run there.",
+      ],
+      "If a business has your details in its CRM, please ask that business to show, correct or delete them. If you write to us, we will pass your request on.",
     ],
   },
   {

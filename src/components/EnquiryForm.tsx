@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { setChosenPack, useBusinessName, useChosenPack } from "@/lib/enquiry-store";
+import { CRM_NEED } from "@/lib/crm";
 import { visitSummary, visitTrail } from "@/lib/consent";
 import { POLICIES } from "@/lib/legal/shared";
 import { PHONE } from "@/lib/site";
@@ -9,7 +10,7 @@ import Agree from "./Agree";
 import { useCurrency } from "./Money";
 import { calm } from "@/lib/motion";
 
-const NEEDS = ["A website", "A mobile app", "UI/UX design", "A website chatbot", "Cloud and deployment", "SEO", "Support for an existing site", "Something else"];
+const NEEDS = ["A website", "A mobile app", "UI/UX design", "A website chatbot", CRM_NEED, "Cloud and deployment", "SEO", "Support for an existing site", "Something else"];
 const BUDGETS = {
   INR: ["Under ₹20,000", "₹20,000 to ₹40,000", "₹40,000 to ₹80,000", "₹80,000 to ₹2,00,000", "Over ₹2,00,000"],
   USD: ["Under $500", "$500 to $1,000", "$1,000 to $2,000", "$2,000 to $5,000", "Over $5,000"],
@@ -39,10 +40,18 @@ const celebrate = (el: HTMLElement) => {
   }
 };
 
-/** `full` adds the project questions used on the contact page. */
-export default function EnquiryForm({ full = false }: { full?: boolean }) {
+type Props = {
+  /** Adds the project questions used on the contact page. */
+  full?: boolean;
+  /** For a page about one thing: what they want, so the form does not ask. */
+  need?: string;
+  button?: string;
+};
+
+export default function EnquiryForm({ full = false, need, button: action = "Request a call" }: Props) {
   const business = useBusinessName();
-  const pack = useChosenPack();
+  const chosen = useChosenPack();
+  const pack = need ? "" : chosen;
   const currency = useCurrency();
   const button = useRef<HTMLButtonElement>(null);
   const [sending, setSending] = useState(false);
@@ -58,12 +67,12 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }), visits: visitSummary(), trail: visitTrail() }),
+        body: JSON.stringify({ company: business, ...data, ...(pack && { service: `${pack} package` }), ...(need && { service: need }), visits: visitSummary(), trail: visitTrail() }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok) {
         form.reset();
-        setChosenPack("");
+        if (!need) setChosenPack("");
         if (button.current) celebrate(button.current);
         setResult({ ok: true, text: body.message ?? "Thank you. We’ll call you back soon." });
       } else setResult({ ok: false, text: body.error ?? `That didn’t send. Please call us on ${PHONE}.` });
@@ -96,8 +105,14 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
           </label>
         </>
       )}
-      <div className={full ? "two" : undefined}>
-        {pack ? (
+      {need && (
+        <label>
+          Business name (optional)
+          <input name="company" autoComplete="organization" maxLength={160} defaultValue={business} />
+        </label>
+      )}
+      <div className={full ? "two" : undefined} hidden={!!need}>
+        {need ? null : pack ? (
           <p className="picked">
             Your package: <strong>{pack}</strong>
             <button type="button" onClick={() => setChosenPack("")}>Change</button>
@@ -130,7 +145,7 @@ export default function EnquiryForm({ full = false }: { full?: boolean }) {
       </label>
       <Agree links={POLICIES} className="agree" />
       <button className="btn" ref={button} disabled={sending}>
-        {sending ? "Sending" : "Request a call"}
+        {sending ? "Sending" : action}
       </button>
       <div className={result && !result.ok ? "msg bad" : "msg"} role="status">{result?.text}</div>
     </form>

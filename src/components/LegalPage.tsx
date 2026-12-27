@@ -1,5 +1,5 @@
 import { longDate } from "@/lib/site";
-import { LEGAL_VERSION, type LegalSection } from "@/lib/legal/shared";
+import { LEGAL_DATE, type LegalSection } from "@/lib/legal/shared";
 
 /** A long legal page: numbered parts, with a list of them to jump from. On small screens the list starts closed. */
 export default function LegalPage({ title, lead, sections }: { title: string; lead: string; sections: LegalSection[] }) {
@@ -10,7 +10,7 @@ export default function LegalPage({ title, lead, sections }: { title: string; le
         <div className="w">
           <h1>{title}</h1>
           <p className="lead">{lead}</p>
-          <p className="legal-date">Last updated {longDate(LEGAL_VERSION)}</p>
+          <p className="legal-date">Last updated {longDate(LEGAL_DATE)}</p>
         </div>
       </header>
       <section className="sec">

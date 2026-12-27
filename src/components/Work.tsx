@@ -10,7 +10,7 @@ const SITES = [
     id: "eco",
     label: "Eco Plants Group",
     text: "A landscaping and plant supply website we built, with online booking and enquiries.",
-    links: [["Open the website", "https://eco-plants-group.vercel.app"]],
+    links: [["Open the website", "https://ecoplantsgroup.in"]],
   },
   ...SAMPLES.map(([id, label]) => ({
     id,
